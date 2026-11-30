@@ -397,7 +397,7 @@ export default class MergeHandler {
     this.mergeSettings.strategy = null;
     this.mergeSettings.itemMergeStrategies = [];
 
-    await this.start();
+    await this.collectMergeSettings();
   }
 
   async start() {
