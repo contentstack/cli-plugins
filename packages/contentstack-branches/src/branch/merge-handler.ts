@@ -397,8 +397,6 @@ export default class MergeHandler {
     this.mergeSettings.strategy = null;
     this.mergeSettings.itemMergeStrategies = [];
 
-    // Re-collect the settings only. Calling `start()` here would execute the chosen action inside
-    // the nested call, and the outer `start()` would then resume and execute it a second time.
     await this.collectMergeSettings();
   }
 

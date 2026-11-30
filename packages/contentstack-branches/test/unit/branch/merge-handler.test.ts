@@ -7,15 +7,6 @@ import * as util from '../../../src/utils';
 import * as mergeHelper from '../../../src/utils/merge-helper';
 import * as createMergeScripts from '../../../src/utils/create-merge-scripts';
 
-/**
- * Drives the real MergeHandler through its interactive menus.
- *
- * Only I/O is mocked: `cliux.inquire` (user answers), `executeMerge` (Contentstack API),
- * `writeFile` (summary export) and `generateMergeScripts` (script files). Every prompt the handler
- * issues must match the next expected prompt, so a navigation bug that asks something extra
- * (or acts twice) fails loudly instead of hanging.
- */
-
 const PROMPT = {
   contentPreference: 'What content entries do you want to migrate?',
   execution: 'What would you like to do?',
@@ -34,7 +25,6 @@ const buildCompareData = () => ({
   },
 });
 
-// Answers for a complete, valid walk-through that ends in the given execution action.
 const preferBase = (executeAction: string): Answer[] => [
   [PROMPT.strategy, 'merge_prefer_base'],
   [PROMPT.subOptions, 'both'],
