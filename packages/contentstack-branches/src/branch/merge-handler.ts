@@ -400,13 +400,12 @@ export default class MergeHandler {
     if (!this.userInputs.executeOption) {
       this.executeOption = null;
     }
-    if (!this.userInputs.executeOption) {
-      this.executeOption = null;
-    }
     this.mergeSettings.strategy = null;
     this.mergeSettings.itemMergeStrategies = [];
 
-    await this.start();
+    // Only ask the questions again. Calling start() here would leave the first start() waiting on
+    // the stack, and it would run the selected action (and the merge) a second time (DX-33747).
+    return await this.collectMergeSettings();
   }
 
   async start() {
@@ -431,7 +430,6 @@ export default class MergeHandler {
     } else {
       await this.exportSummary(mergePayload);
       await this.executeMerge(mergePayload);
-      this.enableEntryExp = true;
     }
   }
 }
