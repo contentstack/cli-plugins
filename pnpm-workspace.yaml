@@ -11,5 +11,4 @@ overrides:
   ws: 8.22.0
   qs: 6.16.2
   adm-zip: 0.6.1
-  # DX-32702 / SNYK-JS-OPEN-22112123: temporary until cli-utilities and cli-launch ship open@11. Remove then.
   open: 11.0.4
