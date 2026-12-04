@@ -18,7 +18,7 @@ import * as tar from 'tar';
 import * as zlib from 'zlib';
 import * as https from 'https';
 import * as mkdirp from 'mkdirp';
-import { Stream } from 'stream';
+import { Readable, Stream, Transform } from 'stream';
 
 describe('GitHubClient', () => {
   let mockHttpClient: any;
@@ -132,53 +132,50 @@ describe('GitHubClient', () => {
   });
 
   describe('extract', () => {
+    // tar 8: extract() takes the archive as `input` and returns a promise.
+    // The fake reads its input the way tar does, so stream errors reach it.
+    const readAll = async ({ input }: { input: AsyncIterable<unknown> }) => {
+      for await (const _chunk of input) {
+        // drain
+      }
+    };
+
+    beforeEach(() => {
+      (zlib.createUnzip as jest.Mock) = jest.fn().mockImplementation(
+        () => new Transform({ transform: (chunk, _encoding, done) => done(null, chunk) }),
+      );
+    });
+
     it('should extract tarball to destination', async () => {
-      const mockStream = new Stream();
-      const mockUnzip = new Stream();
-      const mockExtract = new Stream();
+      (tar.extract as unknown as jest.Mock) = jest.fn().mockImplementation(readAll);
 
-      (zlib.createUnzip as jest.Mock) = jest.fn().mockReturnValue(mockUnzip);
-      (tar.extract as unknown as jest.Mock) = jest.fn().mockReturnValue(mockExtract);
-
-      // Mock pipe chain
-      mockStream.pipe = jest.fn().mockReturnValue(mockUnzip);
-      mockUnzip.pipe = jest.fn().mockReturnValue(mockExtract);
-      mockExtract.on = jest.fn().mockImplementation((event, callback) => {
-        if (event === 'end') {
-          setTimeout(() => callback(), 0);
-        }
-        return mockExtract;
-      });
-
-      await githubClient.extract('/tmp/dest', mockStream);
+      await githubClient.extract('/tmp/dest', Readable.from([Buffer.from('tarball')]));
 
       expect(zlib.createUnzip).toHaveBeenCalled();
       expect(tar.extract).toHaveBeenCalledWith({
+        input: expect.any(Transform),
         cwd: '/tmp/dest',
         strip: 1,
       });
     });
 
     it('should reject on extraction error', async () => {
-      const mockStream = new Stream();
-      const mockUnzip = new Stream();
-      const mockExtract = new Stream();
+      (tar.extract as unknown as jest.Mock) = jest.fn().mockRejectedValue(new Error('Extraction failed'));
 
-      (zlib.createUnzip as jest.Mock) = jest.fn().mockReturnValue(mockUnzip);
-      (tar.extract as unknown as jest.Mock) = jest.fn().mockReturnValue(mockExtract);
-
-      mockStream.pipe = jest.fn().mockReturnValue(mockUnzip);
-      mockUnzip.pipe = jest.fn().mockReturnValue(mockExtract);
-      mockExtract.on = jest.fn().mockImplementation((event, callback) => {
-        if (event === 'error') {
-          setTimeout(() => callback(new Error('Extraction failed')), 0);
-        }
-        return mockExtract;
-      });
-
-      await expect(githubClient.extract('/tmp/dest', mockStream)).rejects.toThrow(
+      await expect(githubClient.extract('/tmp/dest', Readable.from([Buffer.from('tarball')]))).rejects.toThrow(
         'Extraction failed',
       );
+    });
+
+    it('should reject when the download stream fails', async () => {
+      (tar.extract as unknown as jest.Mock) = jest.fn().mockImplementation(readAll);
+      const download = new Readable({
+        read() {
+          this.destroy(new Error('socket hang up'));
+        },
+      });
+
+      await expect(githubClient.extract('/tmp/dest', download)).rejects.toThrow('socket hang up');
     });
   });
 

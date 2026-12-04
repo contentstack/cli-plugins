@@ -27,7 +27,6 @@
     "@types/node": "^14.18.63",
     "@types/rewire": "^2.5.30",
     "@types/sinon": "^21.0.1",
-    "@types/tar": "^7.0.87",
     "@types/uuid": "^9.0.8",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "chai": "^4.5.0",
