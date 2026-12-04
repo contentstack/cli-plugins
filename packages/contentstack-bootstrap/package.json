@@ -24,7 +24,7 @@
     "@oclif/core": "^4.14.0",
     "inquirer": "12.11.1",
     "mkdirp": "^2.1.6",
-    "tar": "^7.5.23",
+    "tar": "^8.1.2",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -32,7 +32,6 @@
     "@types/inquirer": "^9.0.10",
     "@types/mkdirp": "^1.0.2",
     "@types/node": "^18.19.130",
-    "@types/tar": "^6.1.13",
     "chai": "^4.5.0",
     "eslint": "^10.14.0",
     "mocha": "10.8.2",

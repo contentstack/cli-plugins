@@ -10,7 +10,7 @@
     "@contentstack/cli-utilities": "~2.0.2",
     "inquirer": "12.11.1",
     "mkdirp": "^1.0.4",
-    "tar": "^7.5.23",
+    "tar": "^8.1.2",
     "tmp": "^0.2.7",
     "tslib": "^2.9.1"
   },
@@ -20,7 +20,6 @@
     "@types/jest": "^26.0.24",
     "@types/mkdirp": "^1.0.2",
     "@types/node": "^18.19.130",
-    "@types/tar": "^7.0.87",
     "@types/tmp": "^0.2.6",
     "eslint": "^10.14.0",
     "eslint-config-oclif": "^6.0.179",
