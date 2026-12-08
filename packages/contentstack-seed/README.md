@@ -13,7 +13,7 @@ $ npm install -g @contentstack/cli-cm-seed
 $ csdx COMMAND
 running command...
 $ csdx (--version)
-@contentstack/cli-cm-seed/2.0.2 darwin-arm64 node-v22.23.3
+@contentstack/cli-cm-seed/2.0.3 darwin-arm64 node-v22.23.3
 $ csdx --help [COMMAND]
 USAGE
   $ csdx COMMAND
