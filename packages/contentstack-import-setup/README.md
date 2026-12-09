@@ -19,7 +19,7 @@ $ npm install -g @contentstack/cli-cm-import-setup
 $ csdx COMMAND
 running command...
 $ csdx (--version)
-@contentstack/cli-cm-import-setup/2.0.2 darwin-arm64 node-v22.23.3
+@contentstack/cli-cm-import-setup/2.0.3 darwin-arm64 node-v22.23.3
 $ csdx --help [COMMAND]
 USAGE
   $ csdx COMMAND
