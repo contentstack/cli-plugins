@@ -655,10 +655,10 @@ importers:
         specifier: ^1.6.1
         version: 1.6.1
       '@contentstack/cli-cm-export':
-        specifier: ~1.27.2
+        specifier: ~1.27.3
         version: link:../contentstack-export
       '@contentstack/cli-cm-import':
-        specifier: ~1.35.2
+        specifier: ~1.35.3
         version: link:../contentstack-import
       '@contentstack/cli-command':
         specifier: ~1.8.9
@@ -834,7 +834,7 @@ importers:
         specifier: ~1.20.1
         version: 1.20.1(@types/node@22.20.1)
       '@contentstack/cli-variants':
-        specifier: ~1.6.4
+        specifier: ~1.6.5
         version: link:../contentstack-variants
       '@oclif/core':
         specifier: ^4.11.4
@@ -1092,7 +1092,7 @@ importers:
   packages/contentstack-import:
     dependencies:
       '@contentstack/cli-audit':
-        specifier: ~1.22.0
+        specifier: ~1.22.1
         version: link:../contentstack-audit
       '@contentstack/cli-command':
         specifier: ~1.8.9
@@ -1101,7 +1101,7 @@ importers:
         specifier: ~1.20.1
         version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/cli-variants':
-        specifier: ~1.6.4
+        specifier: ~1.6.5
         version: link:../contentstack-variants
       '@oclif/core':
         specifier: ^4.11.4
@@ -1423,7 +1423,7 @@ importers:
   packages/contentstack-query-export:
     dependencies:
       '@contentstack/cli-cm-export':
-        specifier: ~1.27.2
+        specifier: ~1.27.3
         version: link:../contentstack-export
       '@contentstack/cli-command':
         specifier: ~1.8.9
@@ -1432,7 +1432,7 @@ importers:
         specifier: ~1.20.1
         version: 1.20.1(@types/node@20.19.43)
       '@contentstack/cli-variants':
-        specifier: ~1.6.4
+        specifier: ~1.6.5
         version: link:../contentstack-variants
       '@oclif/core':
         specifier: ^4.11.4
@@ -1538,7 +1538,7 @@ importers:
   packages/contentstack-seed:
     dependencies:
       '@contentstack/cli-cm-import':
-        specifier: ~1.35.2
+        specifier: ~1.35.3
         version: link:../contentstack-import
       '@contentstack/cli-command':
         specifier: ~1.8.9
