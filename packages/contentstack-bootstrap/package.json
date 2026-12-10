@@ -18,9 +18,9 @@
   },
   "dependencies": {
     "@contentstack/cli-cm-seed": "~1.15.13",
-    "@contentstack/cli-command": "~1.8.9",
-    "@contentstack/cli-config": "~1.21.4",
-    "@contentstack/cli-utilities": "~1.20.1",
+    "@contentstack/cli-command": "~1.8.10",
+    "@contentstack/cli-config": "~1.21.5",
+    "@contentstack/cli-utilities": "~1.20.2",
     "@oclif/core": "^4.11.4",
     "inquirer": "8.2.7",
     "mkdirp": "^2.1.6",

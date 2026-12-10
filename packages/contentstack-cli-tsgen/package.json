@@ -5,8 +5,8 @@
   "author": "Contentstack",
   "bugs": "https://github.com/contentstack/cli-plugins/issues",
   "dependencies": {
-    "@contentstack/cli-command": "~1.8.9",
-    "@contentstack/cli-utilities": "~1.20.1",
+    "@contentstack/cli-command": "~1.8.10",
+    "@contentstack/cli-utilities": "~1.20.2",
     "@contentstack/types-generator": "^3.10.5"
   },
   "devDependencies": {

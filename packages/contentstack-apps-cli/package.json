@@ -22,9 +22,9 @@
   ],
   "dependencies": {
     "@apollo/client": "^3.14.1",
-    "@contentstack/cli-command": "~1.8.9",
+    "@contentstack/cli-command": "~1.8.10",
     "@contentstack/cli-launch": "^1.11.5",
-    "@contentstack/cli-utilities": "~1.20.1",
+    "@contentstack/cli-utilities": "~1.20.2",
     "adm-zip": "^0.6.1",
     "chalk": "^4.1.2",
     "lodash": "^4.18.1",
