@@ -1,6 +1,6 @@
 {
   "name": "@contentstack/apps-cli",
-  "version": "1.7.6",
+  "version": "1.7.7",
   "description": "App ClI",
   "author": "Contentstack CLI",
   "homepage": "https://github.com/contentstack/cli-plugins/tree/main/packages/contentstack-apps-cli",
@@ -23,7 +23,7 @@
   "dependencies": {
     "@apollo/client": "^3.14.1",
     "@contentstack/cli-command": "~1.8.9",
-    "@contentstack/cli-launch": "^1.11.3",
+    "@contentstack/cli-launch": "^1.11.5",
     "@contentstack/cli-utilities": "~1.20.1",
     "adm-zip": "^0.6.1",
     "chalk": "^4.1.2",
