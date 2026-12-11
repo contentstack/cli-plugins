@@ -30,7 +30,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Install ggshield
-        run: pipx install ggshield
+        run: pipx install ggshield==1.57.0
       - name: Build all plugins
         run: pnpm -r --sort run build
 
