@@ -1,4 +1,4 @@
-import { Stream } from 'stream';
+import { pipeline, Readable, Stream } from 'stream';
 import * as zlib from 'zlib';
 import * as tar from 'tar';
 const mkdirp = require('mkdirp')
@@ -78,19 +78,9 @@ export default class GitHubClient {
   }
 
   async extract(destination: string, stream: Stream): Promise<any> {
-    return new Promise((resolve, reject) => {
-      stream
-        .pipe(zlib.createUnzip())
-        .pipe(
-          tar.extract({
-            cwd: destination,
-            strip: 1,
-          }),
-        )
-        .on('end', () => {
-          resolve('done');
-        })
-        .on('error', reject);
-    });
+    // pipeline forwards download and gunzip errors to tar, so extract() rejects with them.
+    const unzipped = pipeline(stream as Readable, zlib.createUnzip(), () => {});
+    await tar.extract({ input: unzipped, cwd: destination, strip: 1 });
+    return 'done';
   }
 }
