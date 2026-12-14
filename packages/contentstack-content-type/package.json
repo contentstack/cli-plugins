@@ -1,7 +1,7 @@
 {
   "name": "contentstack-cli-content-type",
   "description": "Retrieve information about Content Types in a Stack.",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "author": "Contentstack Developer",
   "bugs": "https://github.com/contentstack/cli-plugins/issues",
   "dependencies": {
@@ -65,7 +65,7 @@
     "directory": "packages/contentstack-content-type"
   },
   "scripts": {
-    "build": "rm -rf lib && tsc -b && oclif manifest && oclif readme",
+    "build": "rm -rf lib tsconfig.tsbuildinfo && tsc -b && oclif manifest && oclif readme",
     "prepack": "pnpm run build",
     "postpack": "rm -f oclif.manifest.json",
     "test": "jest",
