@@ -30,6 +30,12 @@ export default class ExportAudiences extends PersonalizationAdapter<ExportConfig
     this.exportConfig.context.module = MODULE_CONTEXTS.AUDIENCES;
   }
 
+
+  /** /audiences exists only in the V1 API: never send the V2 header here. */
+  protected isV1OnlyEndpoint(): boolean {
+    return true;
+  }
+
   async start() {
     try {
       log.debug('Starting audiences export process...', this.exportConfig.context);
@@ -39,13 +45,20 @@ export default class ExportAudiences extends PersonalizationAdapter<ExportConfig
         log.debug('Initializing personalization adapter...', this.exportConfig.context);
         await this.init();
         log.debug('Personalization adapter initialized successfully', this.exportConfig.context);
-
-        log.debug(`Creating audiences directory at: ${this.audiencesFolderPath}`, this.exportConfig.context);
-        await fsUtil.makeDirectory(this.audiencesFolderPath);
         log.debug('Audiences directory created successfully', this.exportConfig.context);
 
         log.debug('Fetching audiences from personalization API...', this.exportConfig.context);
-        this.audiences = (await this.getAudiences()) as AudienceStruct[];
+        try {
+          this.audiences = (await this.getAudiences()) as AudienceStruct[];
+        } catch (error: any) {
+          // A project created with Personalize V2 has no legacy audiences: the API answers 403.
+          if (error?.status === 403) {
+            log.info('This project has no legacy audiences (Personalize V2); nothing to export.', this.exportConfig.context);
+            this.audiences = [];
+            return;
+          }
+          throw error;
+        }
         log.debug(`Fetched ${this.audiences?.length || 0} audiences`, this.exportConfig.context);
       });
 
@@ -54,6 +67,9 @@ export default class ExportAudiences extends PersonalizationAdapter<ExportConfig
         log.info('No audiences found for the given project.', this.exportConfig.context);
         return;
       }
+
+      // Only a project with legacy audiences gets an audiences/ folder (TRD section 2).
+      await fsUtil.makeDirectory(this.audiencesFolderPath);
 
       let progress: any;
 

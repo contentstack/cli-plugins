@@ -27,6 +27,12 @@ export default class ExportProjects extends PersonalizationAdapter<ExportConfig>
     this.exportConfig.context.module = MODULE_CONTEXTS.PROJECTS;
   }
 
+
+  /** /projects exists only in the V1 API: never send the V2 header here. */
+  protected isV1OnlyEndpoint(): boolean {
+    return true;
+  }
+
   async start() {
     try {
       log.debug('Starting projects export process...', this.exportConfig.context);
@@ -60,6 +66,9 @@ export default class ExportProjects extends PersonalizationAdapter<ExportConfig>
       this.exportConfig.personalizationEnabled = true;
       this.exportConfig.project_id = this.projectsData[0]?.uid;
       log.debug(`Set project ID: ${this.projectsData[0]?.uid}`, this.exportConfig.context);
+
+      // Personalize V2 check on the found project (TRD section 1); later steps read the result from the config.
+      await this.detectApiVersion(this.exportConfig.project_id);
 
       let progress: any;
       if (this.parentProgressManager) {

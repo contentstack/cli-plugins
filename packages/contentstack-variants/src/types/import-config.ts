@@ -18,6 +18,10 @@ export interface ImportDefaultConfig extends AnyProperty {
       importData: boolean;
       importOrder: string[];
       project_id?: string;
+      /** Personalize API version of the new project, set by the V2 check ('1' | '2') */
+      apiVersion?: '1' | '2';
+      /** 'auto' (default: check the project) or 'off' (always V1). Env CS_CLI_PERSONALIZE_V2 overrides it. */
+      v2?: 'auto' | 'off';
       projects: {
         dirName: string;
         fileName: string;

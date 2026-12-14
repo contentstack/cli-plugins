@@ -44,8 +44,16 @@ export default class Audiences extends PersonalizationAdapter<ImportConfig> {
     this.audiences = [];
   }
 
+
+  /** /audiences exists only in the V1 API: never send the V2 header here. */
+  protected isV1OnlyEndpoint(): boolean {
+    return true;
+  }
+
   /**
    * The function asynchronously imports audiences from a JSON file and creates them in the system.
+   * In a Personalize V2 project, audiences can't be created (403): the experiences step copies each
+   * audience's rules into the targets instead (TRD section 5), reading them from audiences.json.
    */
   async import() {
     try {
@@ -57,6 +65,18 @@ export default class Audiences extends PersonalizationAdapter<ImportConfig> {
         // Still need to mark as complete for parent progress
         if (this.parentProgressManager) {
           this.parentProgressManager.tick(true, 'audiences module (no data)', null, PROCESS_NAMES.AUDIENCES);
+        }
+        return;
+      }
+
+      if (this.getApiVersion() === '2') {
+        log.info(
+          `Personalize V2 project: ${audiencesCount} audience(s) are copied into the experiences' targets instead of being created.`,
+          this.config.context,
+        );
+        if (this.parentProgressManager) {
+          this.parentProgressManager.updateProcessTotal(PROCESS_NAMES.AUDIENCES, 1);
+          this.parentProgressManager.tick(true, 'audiences (copied into targets)', null, PROCESS_NAMES.AUDIENCES);
         }
         return;
       }

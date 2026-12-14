@@ -25,7 +25,12 @@ import {
   CreateExperienceVersionInput,
   ExportConfig,
 } from '../types';
-import { formatErrors } from './error-helper';
+import { toPersonalizeAPIError } from './error-helper';
+
+export type PersonalizeApiVersion = '1' | '2';
+
+/** Header that selects the Personalize V2 (inline targeting) API. */
+export const PERSONALIZE_V2_HEADER = 'x-cs-api-version';
 
 export class PersonalizationAdapter<T> extends AdapterHelper<T, HttpClient> implements Personalization<T> {
   public exportConfig?: ExportConfig; // Add exportConfig property to access context
@@ -156,6 +161,13 @@ export class PersonalizationAdapter<T> extends AdapterHelper<T, HttpClient> impl
         }
       }
 
+      // Personalize V2 (inline targeting): send the version header on every call this step makes,
+      // unless the step only exists in V1 (/projects, /audiences). The CMA client never gets it.
+      if (this.getApiVersion() === '2' && !this.isV1OnlyEndpoint()) {
+        log.debug('Personalize V2: sending x-cs-api-version: 2', this.exportConfig?.context);
+        this.apiClient.headers({ [PERSONALIZE_V2_HEADER]: '2' });
+      }
+
       // Ensure the CMA client targets the configured branch. Variant groups, CT
       // links and other stack-CMA endpoints are branch-scoped, so without this
       // header the requests would fall back to the default (main) branch even
@@ -170,6 +182,65 @@ export class PersonalizationAdapter<T> extends AdapterHelper<T, HttpClient> impl
     } catch (error: any) {
       log.debug(`Personalization adapter initialization failed: ${error}`, this.exportConfig?.context);
     }
+  }
+
+  /** The Personalize API version chosen for this run's project ('1' until the V2 check says otherwise). */
+  protected getApiVersion(): PersonalizeApiVersion {
+    return ((this.config as any)?.modules?.personalize?.apiVersion as PersonalizeApiVersion) || '1';
+  }
+
+  /** Steps whose endpoints exist only in V1 (projects, audiences) override this and return true. */
+  protected isV1OnlyEndpoint(): boolean {
+    return false;
+  }
+
+  /**
+   * Personalize V2 check (TRD section 1). Asks the project itself: GET /attributes with the V2 header.
+   * 200 → '2'; 404 → '1' (V2 is not on for this project); anything else → '1' with a warning.
+   * The kill switch (config `modules.personalize.v2 = 'off'` or env CS_CLI_PERSONALIZE_V2=off) always gives '1'.
+   * The result is stored on the config so every later step uses it.
+   */
+  async detectApiVersion(projectUid: string): Promise<PersonalizeApiVersion> {
+    const personalize = (this.config as any)?.modules?.personalize ?? {};
+    const switchValue = String(process.env.CS_CLI_PERSONALIZE_V2 ?? personalize.v2 ?? 'auto').toLowerCase();
+    if (switchValue === 'off' || switchValue === 'false' || switchValue === '0') {
+      log.info('Personalize V2 is switched off for this run; using the V1 API.', (this.config as any)?.context);
+      personalize.apiVersion = '1';
+      return '1';
+    }
+
+    let version: PersonalizeApiVersion = '1';
+    try {
+      await authenticationHandler.getAuthDetails();
+      const token = authenticationHandler.accessToken;
+      const authHeader = authenticationHandler.isOauthEnabled ? { authorization: token } : { authtoken: token };
+      const probe = new HttpClient({
+        baseURL: this.adapterConfig.baseURL,
+        headers: { 'X-Project-Uid': projectUid, [PERSONALIZE_V2_HEADER]: '2', ...authHeader },
+      } as any);
+      const res: any = await probe.get('/attributes');
+      if (res?.status >= 200 && res?.status < 300) {
+        version = '2';
+      } else if (res?.status !== 404) {
+        log.warn(
+          `Personalize V2 check answered ${res?.status}; using the V1 API for this project.`,
+          (this.config as any)?.context,
+        );
+      }
+    } catch (error: any) {
+      log.warn(
+        `Personalize V2 check failed (${error?.message || error}); using the V1 API for this project.`,
+        (this.config as any)?.context,
+      );
+    }
+    personalize.apiVersion = version;
+    log.info(
+      version === '2'
+        ? `Personalize project ${projectUid} uses Personalize V2 (inline targeting).`
+        : `Personalize project ${projectUid} uses Personalize V1 (audiences).`,
+      (this.config as any)?.context,
+    );
+    return version;
   }
 
   async projects(options: GetProjectsParams): Promise<ProjectStruct[]> {
@@ -290,10 +361,11 @@ export class PersonalizationAdapter<T> extends AdapterHelper<T, HttpClient> impl
     experienceUid: string,
     versionId: string,
     input: CreateExperienceVersionInput,
+    options: { keepShortUid?: boolean } = {},
   ): Promise<ExperienceStruct | void> {
     log.debug(`Updating experience version: ${versionId} for experience: ${experienceUid}`, this.exportConfig?.context);
-    // loop through input and remove shortId from variant
-    if (input?.variants) {
+    // loop through input and remove shortId from variant (kept when echoing the version back, e.g. to pause it)
+    if (input?.variants && !options.keepShortUid) {
       input.variants = input.variants.map(({ shortUid, ...rest }) => rest);
       log.debug(`Processed ${input.variants.length} variants for update`, this.exportConfig?.context);
     }
@@ -457,10 +529,8 @@ export class PersonalizationAdapter<T> extends AdapterHelper<T, HttpClient> impl
     // Refresh the access token if it has expired
     await authenticationHandler.refreshAccessToken(res);
 
-    const errorMsg = data?.errors
-      ? formatErrors(data.errors)
-      : data?.error || data?.error_message || data?.message || data;
-    log.debug(`API error: ${errorMsg}`, this.exportConfig?.context);
-    throw errorMsg;
+    const error = toPersonalizeAPIError(status, data);
+    log.debug(`API error: ${error.message}`, this.exportConfig?.context);
+    throw error;
   }
 }

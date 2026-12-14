@@ -84,7 +84,8 @@ describe('ImportExperiences — importExperienceVersions (DX-9469 fix)', () => {
       variants: [{ __type: 'SegmentedVariant', lyticsAudiences: ['lytics-123'], audiences: [] }],
     };
     writeVersionFile('exp-002', [lyticsVersion]);
-    const handleStub = sinon.stub(instance, 'handleVersionUpdateOrCreate').resolves();
+    sinon.stub(instance, 'createExperienceVersion').resolves({ variants: [] });
+    const handleStub = sinon.stub(instance, 'updateExperienceVersion').resolves({ variants: [] });
 
     const result = await instance.importExperienceVersions(makeExperience('exp-002'), 'exp-002');
 
@@ -94,7 +95,8 @@ describe('ImportExperiences — importExperienceVersions (DX-9469 fix)', () => {
 
   it('returns false when all versions have unmapped CS audiences (variants stripped to empty)', async () => {
     writeVersionFile('exp-003', [makeVersion('ACTIVE', ['aud-unmapped'])]);
-    const handleStub = sinon.stub(instance, 'handleVersionUpdateOrCreate').resolves();
+    sinon.stub(instance, 'createExperienceVersion').resolves({ variants: [] });
+    const handleStub = sinon.stub(instance, 'updateExperienceVersion').resolves({ variants: [] });
 
     const result = await instance.importExperienceVersions(makeExperience('exp-003'), 'exp-003');
 
@@ -102,9 +104,10 @@ describe('ImportExperiences — importExperienceVersions (DX-9469 fix)', () => {
     expect(handleStub.called).to.be.false;
   });
 
-  it('returns true when at least one valid version exists and calls handleVersionUpdateOrCreate', async () => {
+  it('returns true when at least one valid version exists and writes it', async () => {
     writeVersionFile('exp-004', [makeVersion('ACTIVE')]);
-    const handleStub = sinon.stub(instance, 'handleVersionUpdateOrCreate').resolves();
+    sinon.stub(instance, 'createExperienceVersion').resolves({ variants: [] });
+    const handleStub = sinon.stub(instance, 'updateExperienceVersion').resolves({ variants: [] });
 
     const result = await instance.importExperienceVersions(makeExperience('exp-004'), 'exp-004');
 
@@ -114,7 +117,8 @@ describe('ImportExperiences — importExperienceVersions (DX-9469 fix)', () => {
 
   it('returns true when only DRAFT version is valid (ACTIVE missing)', async () => {
     writeVersionFile('exp-005', [makeVersion('DRAFT')]);
-    const handleStub = sinon.stub(instance, 'handleVersionUpdateOrCreate').resolves();
+    sinon.stub(instance, 'createExperienceVersion').resolves({ variants: [] });
+    const handleStub = sinon.stub(instance, 'updateExperienceVersion').resolves({ variants: [] });
 
     const result = await instance.importExperienceVersions(makeExperience('exp-005'), 'exp-005');
 

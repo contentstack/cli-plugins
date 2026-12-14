@@ -140,6 +140,7 @@ export default class ExportExperiences extends PersonalizationAdapter<ExportConf
               );
               log.debug(`Writing experience versions to: ${versionsFilePath}`, this.exportConfig.context);
               fsUtil.writeFile(versionsFilePath, experienceVersions);
+              this.warnIfTargetOmitted(experience.name, experienceVersions as any[]);
             } else {
               log.debug(`No versions found for experience: ${experience.name}`, this.exportConfig.context);
               log.info(`No versions found for experience '${experience.name}'`, this.exportConfig.context);
@@ -216,6 +217,27 @@ export default class ExportExperiences extends PersonalizationAdapter<ExportConf
       log.debug(`Error occurred during experiences export: ${error}`, this.exportConfig.context);
       this.completeProgress(false, error?.message || 'Experiences export failed');
       handleAndLogError(error, { ...this.exportConfig.context });
+    }
+  }
+
+  /**
+   * On the V1 path, the API hides V2-only rules and marks them with `_targetOmitted: true`
+   * (on a segmented variant, or at `targeting.audience` for an A/B test). Those rules are not in the
+   * export, so say which experience and version are affected (TRD section 2, MVP #10).
+   */
+  private warnIfTargetOmitted(experienceName: string, versions: any[]): void {
+    if (this.getApiVersion() === '2') return;
+    for (const version of versions || []) {
+      const omitted =
+        (version?.variants || []).some((variant: any) => variant?._targetOmitted) ||
+        version?.targeting?.audience?._targetOmitted ||
+        version?.targeting?._targetOmitted;
+      if (omitted) {
+        log.warn(
+          `Experience '${experienceName}' (${version?.status} version) has Personalize V2 rules that the V1 API does not return; they are not in this export.`,
+          this.exportConfig.context,
+        );
+      }
     }
   }
 }

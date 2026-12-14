@@ -100,7 +100,7 @@ export default class ExportPersonalize extends BaseClass {
 
 
       } catch (moduleError) {
-        if (moduleError === 'Forbidden') {
+        if (moduleError === 'Forbidden' || moduleError?.status === 403 || moduleError?.message === 'Forbidden') {
           log.debug('Personalize access forbidden, personalization not enabled', this.exportConfig.context);
           log.info(messageHandler.parse('PERSONALIZE_NOT_ENABLED'), this.exportConfig.context);
           this.exportConfig.personalizationEnabled = false;

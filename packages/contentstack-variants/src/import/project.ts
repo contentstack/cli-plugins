@@ -27,6 +27,12 @@ export default class Project extends PersonalizationAdapter<ImportConfig> {
     this.projectsData = [];
   }
 
+
+  /** /projects exists only in the V1 API: never send the V2 header here. */
+  protected isV1OnlyEndpoint(): boolean {
+    return true;
+  }
+
   /**
    * The function asynchronously imports projects data from a file and creates projects based on the
    * data.
@@ -76,11 +82,19 @@ export default class Project extends PersonalizationAdapter<ImportConfig> {
               error.includes('personalize.PROJECTS.DUPLICATE_NAME')
             ) {
               log.warn(`Project name already exists, generating new name`, this.config.context);
-
-              // Prevent progress bar corruption with clean newlines
-              cliux.print('\n');
-              const projectName = await askProjectName('Copy Of ' + (newName || project.name));
-              cliux.print('\n');
+              const suggestedName = 'Copy Of ' + (newName || project.name);
+              let projectName: string;
+              // With --yes, or with no terminal to ask (CI, seed, bootstrap), use the suggested name
+              // instead of prompting (TRD section 10, I1).
+              if ((this.config as any).forceStopMarketplaceAppsPrompt || !process.stdin.isTTY || !process.stdout.isTTY) {
+                projectName = suggestedName;
+                log.info(`Using project name "${projectName}"`, this.config.context);
+              } else {
+                // Prevent progress bar corruption with clean newlines
+                cliux.print('\n');
+                projectName = (await askProjectName(suggestedName)) as string;
+                cliux.print('\n');
+              }
               if (this.parentProgressManager) {
                 this.parentProgressManager.updateStatus(
                   IMPORT_PROCESS_STATUS[PROCESS_NAMES.PROJECTS].CREATING,
@@ -98,6 +112,9 @@ export default class Project extends PersonalizationAdapter<ImportConfig> {
           const projectRes = await createProject(this.config.personalizeProjectName);
           this.config.modules.personalize.project_id = projectRes.uid;
           this.config.modules.personalize.importData = true;
+
+          // Personalize V2 check on the new project (TRD section 1); later steps read the result from the config.
+          await this.detectApiVersion(projectRes.uid);
 
           await fsUtil.makeDirectory(this.projectMapperFolderPath);
           fsUtil.writeFile(pResolve(sanitizePath(this.projectMapperFolderPath), 'projects.json'), projectRes);
