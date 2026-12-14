@@ -8,20 +8,9 @@ overrides:
   tmp: 0.2.7
   uuid: 14.0.3
   lodash: 4.18.1
-  brace-expansion: 5.0.12
-  js-yaml: 5.5.0
-  fast-uri: 4.2.3
-  ws: 8.23.2
-  proxy-addr: 2.0.8
-  adm-zip: 0.6.1
   qs: 6.16.1
   open: 11.0.4
-  cross-spawn@6: 6.0.10
-  cross-spawn@7: 7.1.2
   axios@1: 1.22.0
-  follow-redirects@1: 1.16.3
-  papaparse@5: 5.7.1
-  body-parser@1: 1.20.9
   csv@5: 6.6.4
 
 importers:
@@ -41,16 +30,16 @@ importers:
         specifier: ^3.14.1
         version: 3.14.1(graphql@16.14.2)
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-launch':
         specifier: ^1.11.5
         version: 1.11.5(@types/node@20.19.43)(typescript@5.9.3)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       adm-zip:
-        specifier: 0.6.1
+        specifier: ^0.6.1
         version: 0.6.1
       chalk:
         specifier: ^4.1.2
@@ -141,11 +130,11 @@ importers:
   packages/contentstack-audit:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -223,14 +212,14 @@ importers:
         specifier: ~1.15.13
         version: link:../contentstack-seed
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)
       '@contentstack/cli-config':
-        specifier: ~1.21.4
-        version: 1.21.4(@types/node@14.18.63)
+        specifier: ~1.21.5
+        version: 1.21.5(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -281,11 +270,11 @@ importers:
   packages/contentstack-branches:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@22.20.1)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@22.20.1)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -339,11 +328,11 @@ importers:
   packages/contentstack-bulk-operations:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@contentstack/delivery-sdk':
         specifier: ^5.6.1
         version: 5.6.1
@@ -442,14 +431,14 @@ importers:
   packages/contentstack-bulk-publish:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-config':
-        specifier: ~1.21.4
-        version: 1.21.4(@types/node@22.20.1)
+        specifier: ~1.21.5
+        version: 1.21.5(@types/node@22.20.1)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@22.20.1)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@22.20.1)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -494,11 +483,11 @@ importers:
   packages/contentstack-cli-cm-regex-validate:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ^1.8.9
-        version: 1.8.9(@types/node@18.19.130)
+        specifier: ^1.8.10
+        version: 1.8.10(@types/node@18.19.130)
       '@contentstack/cli-utilities':
-        specifier: ^1.20.1
-        version: 1.20.1(@types/node@18.19.130)
+        specifier: ^1.20.2
+        version: 1.20.2(@types/node@18.19.130)
       '@contentstack/management':
         specifier: ^1.31.2
         version: 1.31.2(debug@4.4.3)
@@ -597,11 +586,11 @@ importers:
   packages/contentstack-cli-tsgen:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@22.20.1)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@22.20.1)
       '@contentstack/types-generator':
         specifier: ^3.10.5
         version: 3.10.5(graphql@16.14.2)
@@ -661,11 +650,11 @@ importers:
         specifier: ~1.35.3
         version: link:../contentstack-import
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -743,11 +732,11 @@ importers:
   packages/contentstack-content-type:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ^1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ^1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-utilities':
-        specifier: ^1.20.1
-        version: 1.20.1(@types/node@22.20.1)
+        specifier: ^1.20.2
+        version: 1.20.2(@types/node@22.20.1)
       axios:
         specifier: 1.22.0
         version: 1.22.0(debug@4.4.3)
@@ -828,11 +817,11 @@ importers:
   packages/contentstack-export:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@22.20.1)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@22.20.1)
       '@contentstack/cli-variants':
         specifier: ~1.6.5
         version: link:../contentstack-variants
@@ -874,11 +863,11 @@ importers:
         version: 3.19.0
     devDependencies:
       '@contentstack/cli-auth':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@22.20.1)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@22.20.1)
       '@contentstack/cli-config':
-        specifier: ~1.21.4
-        version: 1.21.4(@types/node@22.20.1)
+        specifier: ~1.21.5
+        version: 1.21.5(@types/node@22.20.1)
       '@contentstack/cli-dev-dependencies':
         specifier: ^1.3.1
         version: 1.3.1
@@ -943,11 +932,11 @@ importers:
   packages/contentstack-export-to-csv:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -1013,11 +1002,11 @@ importers:
   packages/contentstack-external-migrate:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@contentstack/json-rte-serializer':
         specifier: ~2.1.0
         version: 2.1.0
@@ -1095,11 +1084,11 @@ importers:
         specifier: ~1.22.1
         version: link:../contentstack-audit
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@contentstack/cli-variants':
         specifier: ~1.6.5
         version: link:../contentstack-variants
@@ -1192,11 +1181,11 @@ importers:
   packages/contentstack-import-setup:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -1271,11 +1260,11 @@ importers:
   packages/contentstack-migrate-rte:
     dependencies:
       '@contentstack/cli-command':
-        specifier: 1.8.9
-        version: 1.8.9(@types/node@18.19.130)
+        specifier: 1.8.10
+        version: 1.8.10(@types/node@18.19.130)
       '@contentstack/cli-utilities':
-        specifier: 1.20.1
-        version: 1.20.1(@types/node@18.19.130)
+        specifier: 1.20.2
+        version: 1.20.2(@types/node@18.19.130)
       '@contentstack/json-rte-serializer':
         specifier: ~2.1.0
         version: 2.1.0
@@ -1341,11 +1330,11 @@ importers:
   packages/contentstack-migration:
     dependencies:
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -1426,11 +1415,11 @@ importers:
         specifier: ~1.27.3
         version: link:../contentstack-export
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@20.19.43)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@20.19.43)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@contentstack/cli-variants':
         specifier: ~1.6.5
         version: link:../contentstack-variants
@@ -1541,11 +1530,11 @@ importers:
         specifier: ~1.35.3
         version: link:../contentstack-import
       '@contentstack/cli-command':
-        specifier: ~1.8.9
-        version: 1.8.9(@types/node@14.18.63)
+        specifier: ~1.8.10
+        version: 1.8.10(@types/node@14.18.63)
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@14.18.63)(debug@4.4.3)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@14.18.63)(debug@4.4.3)
       inquirer:
         specifier: 8.2.7
         version: 8.2.7(@types/node@14.18.63)
@@ -1605,8 +1594,8 @@ importers:
   packages/contentstack-variants:
     dependencies:
       '@contentstack/cli-utilities':
-        specifier: ~1.20.1
-        version: 1.20.1(@types/node@20.19.43)
+        specifier: ~1.20.2
+        version: 1.20.2(@types/node@20.19.43)
       '@oclif/core':
         specifier: ^4.11.4
         version: 4.13.3
@@ -2348,20 +2337,20 @@ packages:
     resolution: {integrity: sha512-dTmUJzXSuayBK+hZydEaXd2mhx61qWQwkwaBBY6LyEOVx/L9aQU5ac8eFNEsd9nrD1+zb9zvDCphLSe8g1F4Qw==}
     engines: {node: '>=0.1.90'}
 
-  '@contentstack/cli-auth@1.8.9':
-    resolution: {integrity: sha512-SF6E53+iGSr6WQjlU4j7KBwUR3efl43gxg/l3ocZs/jFSfYZIgm/cdwkLtZq/e7B16f3iq0zEMcEToCUx4DX/g==}
+  '@contentstack/cli-auth@1.8.10':
+    resolution: {integrity: sha512-N8h0Fmn3hHWocLh+evW0cmXulBjzEcTeHflIQUUULJB/Gjvy14WgtqNFup0j1rq2ntvOIrkstk2o0vU59DFnhw==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-command@1.8.9':
-    resolution: {integrity: sha512-w64NLEL+0KdHAL4AZQYz354cCNoy7ObhJh9cDnlg7CLP2oLfOzZxtHn8kOXO9NdXm7kDAq9W3Q8wftVSROdiGg==}
+  '@contentstack/cli-command@1.8.10':
+    resolution: {integrity: sha512-NFsk9o8jqSsy3YIf68fFKE2QJ8M4k78ZRdve0DKnCmgWAbPmW4I+NJq9DxJ1CrY8x4Hh0mPygwHDHogIK+7sqg==}
     engines: {node: '>=22.0.0'}
 
   '@contentstack/cli-command@2.0.3':
     resolution: {integrity: sha512-t9iGmonc+S715GQA6RcFTWQ9hKbCUh0dLcR6k/vBJxTXKJdyvJjEJAKURqG+RaLldbBFHzMMFxXCFgfQFyAhqQ==}
     engines: {node: '>=22.0.0'}
 
-  '@contentstack/cli-config@1.21.4':
-    resolution: {integrity: sha512-WpHkEcaCxCpTOo0I8+iKKRYBmxcEHDURkAGS8RKyk/JQDKy1o2UI8a3/I3LQDAjd1Xni6YNLn3BS5NauICbmwQ==}
+  '@contentstack/cli-config@1.21.5':
+    resolution: {integrity: sha512-GjMxtK+jBMf+ZW4/QFvxmLbeUeiaBZ7+7/MAQob4qLxWEaHsccur3YwuOmR+etXVhgUHPkyHwC6l8A/SmpSaxw==}
     engines: {node: '>=22.0.0'}
 
   '@contentstack/cli-dev-dependencies@1.3.1':
@@ -2372,8 +2361,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@contentstack/cli-utilities@1.20.1':
-    resolution: {integrity: sha512-hQjW1Z2wY8lGK7jQrj1QTuxzOc7ws20O1/Mif09FcD26ReHd/fIYv9kwVd8VBI5cUKRnRwGR4RN+0tUlLZvFoA==}
+  '@contentstack/cli-utilities@1.20.2':
+    resolution: {integrity: sha512-Jve/f55DO7QPUHNBZ7mmhzEgAQ/+b4CHKninEKSpukwpRWk0ORi3yuLhjCZZJbyuo2iR6AQpn5H35ED9LqxFKg==}
 
   '@contentstack/cli-utilities@2.1.0':
     resolution: {integrity: sha512-m8jIi3oyexGjQpBm7l5UK2IdJfKuqzUGuJtAyuNlqC+2HeIASw7FqwEDsycuhHYuq02dUh07BnSkzRQwPqLmZw==}
@@ -4202,11 +4191,11 @@ packages:
   arg@4.1.3:
     resolution: {integrity: sha512-58S9QDqG0Xx27YwPSt9fJxivjYl432YCwfDMfZ+71RAqUrZef7LrKQZ3LHLOwCS4FLNBplP533Zx895SeOCHvA==}
 
+  argparse@1.0.10:
+    resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
+
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
-
-  argparse@3.0.3:
-    resolution: {integrity: sha512-Sn98ftV3KfsO8xfLPHG6oT8y+b0yvbrLgZjgPDXsharNY15tTAjqIsIju4S32nl6/iEUNNE4v+yL2Zhm8ooP3w==}
 
   array-back@1.0.4:
     resolution: {integrity: sha512-1WxbZvrmyhkNoeYcizokbmh5oiOCIfyvGtcqbK3Ls1v1fKcquzxnQSceOx6tzq7jmai2kFLWIpGND2cLhH6TPw==}
@@ -4387,6 +4376,9 @@ packages:
     peerDependencies:
       '@babel/core': ^7.11.0 || ^8.0.0-beta.1
 
+  balanced-match@1.0.2:
+    resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
+
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
@@ -4428,6 +4420,12 @@ packages:
 
   bowser@2.14.1:
     resolution: {integrity: sha512-tzPjzCxygAKWFOJP011oxFHs57HzIhOEracIgAePE4pqB3LikALKnSzUyU4MGs9/iCEUuHlAJTjTc5M+u7YEGg==}
+
+  brace-expansion@1.1.22:
+    resolution: {integrity: sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==}
+
+  brace-expansion@2.1.8:
+    resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
 
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
@@ -4755,6 +4753,9 @@ packages:
 
   compare-func@2.0.0:
     resolution: {integrity: sha512-zHig5N+tPWARooBnb0Zx1MFcdfpyJrfTJ3Y5L+IFvUm8rM74hHz66z0gw0x4tijh5CorKkKUCnW82R2vmpeCRA==}
+
+  concat-map@0.0.1:
+    resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
 
   concat-stream@2.0.0:
     resolution: {integrity: sha512-MWufYdFw53ccGjCA+Ol7XJYpAlW6/prSMzuPOTRnJGcGzuhLn4Scrz7qf6o8bROZ514ltazcIFJZevcfbo0x7A==}
@@ -5687,8 +5688,8 @@ packages:
   fast-levenshtein@3.0.0:
     resolution: {integrity: sha512-hKKNajm46uNmTlhHSyZkmToAc56uZJwYq7yrciZjqOxnlfQwERDQJmHPUp7m1m9wx8vgOe8IaCKZ5Kv2k1DdCQ==}
 
-  fast-uri@4.2.3:
-    resolution: {integrity: sha512-I1PXwP5eAhlNlcdpjt9CgB59op2ZvZfxw+BkqGFVIUOgNpCVTcTqp3HhTX7brxj5vsip+nSY4nTvff+eIA76hg==}
+  fast-uri@3.1.9:
+    resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
   fastest-levenshtein@1.0.16:
     resolution: {integrity: sha512-eRnCtTTtGZFpQCwhJiUOuxPQWRXVKYDn0b2PeHfXL6/Zi53SLAzAHfVhVWK2AryC/WH05kGfxhFIPvTF0SXQzg==}
@@ -6819,8 +6820,12 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
+    hasBin: true
+
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   js2xmlparser@4.0.2:
@@ -8471,6 +8476,9 @@ packages:
   speedometer@1.0.0:
     resolution: {integrity: sha512-lgxErLl/7A5+vgIIXsh9MbeukOaCb2axgQ+bKCdIE+ibNT4XNYGNCR1qFEGq6F+YDASXK3Fh/c5FgtZchFolxw==}
 
+  sprintf-js@1.0.3:
+    resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
+
   stable-hash@0.0.5:
     resolution: {integrity: sha512-+L3ccpzibovGXFK+Ap/f8LOS0ahMrHTf3xu7mMLSpEGU0EO9ucaysSylKo9eRDFNhWve/y275iPmIZ4z39a9iA==}
 
@@ -8747,10 +8755,6 @@ packages:
     resolution: {integrity: sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==}
     engines: {node: '>=18'}
 
-  traverse@0.6.11:
-    resolution: {integrity: sha512-vxXDZg8/+p3gblxB6BhhG5yWVn1kGRlaL8O78UDXc3wRnPizB5g83dcvWV1jpDMIPnjZjOFuxlMmE82XJ4407w==}
-    engines: {node: '>= 0.4'}
-
   traverse@0.6.14:
     resolution: {integrity: sha512-CYRAVGfnSSe+4Wlof62oUH6y9fGwo0NNS84hMq76MTZtwXQU7Oqna9SgWfrCGj5JPUtHQudnIEt1BP7PInPkPQ==}
     engines: {node: '>= 0.4'}
@@ -8921,10 +8925,6 @@ packages:
 
   typedarray-to-buffer@3.1.5:
     resolution: {integrity: sha512-zdu8XMNEDepKKR+XYOXAVPtWui0ly0NtohUscw+UmaHiAWT8hrV1rr//H6V+0DvJ3OQ19S979M0laLfX8rm82Q==}
-
-  typedarray.prototype.slice@1.0.5:
-    resolution: {integrity: sha512-q7QNVDGTdl702bVFiI5eY4l/HkgCM6at9KhcFbgUAzezHFbOVy4+0O/lCjsABEQwbZPravVfBIiBVGo89yzHFg==}
-    engines: {node: '>= 0.4'}
 
   typedarray.prototype.slice@1.0.6:
     resolution: {integrity: sha512-r+7YvGfM5TkTiDQ5EqWi/Z4L4KP3jUI+YCmTtWg1tmTHUw6xladLJqzR2heMaHBIM0TTFLZmn/EkIaEHYs/bIA==}
@@ -10392,61 +10392,61 @@ snapshots:
 
   '@colors/colors@1.6.1': {}
 
-  '@contentstack/cli-auth@1.8.9(@types/node@22.20.1)':
+  '@contentstack/cli-auth@1.8.10(@types/node@22.20.1)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@22.20.1)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@22.20.1)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-command': 1.8.10(@types/node@22.20.1)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@22.20.1)
+      '@oclif/core': 4.14.0
       otplib: 12.0.1
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@14.18.63)':
+  '@contentstack/cli-command@1.8.10(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)
+      '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-command@1.8.10(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)(debug@4.4.3)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)(debug@4.4.3)
+      '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@18.19.130)':
+  '@contentstack/cli-command@1.8.10(@types/node@18.19.130)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@18.19.130)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-utilities': 1.20.2(@types/node@18.19.130)
+      '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@20.19.43)':
+  '@contentstack/cli-command@1.8.10(@types/node@20.19.43)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@20.19.43)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-utilities': 1.20.2(@types/node@20.19.43)
+      '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-command@1.8.9(@types/node@22.20.1)':
+  '@contentstack/cli-command@1.8.10(@types/node@22.20.1)':
     dependencies:
-      '@contentstack/cli-utilities': 1.20.1(@types/node@22.20.1)
-      '@oclif/core': 4.13.3
+      '@contentstack/cli-utilities': 1.20.2(@types/node@22.20.1)
+      '@oclif/core': 4.14.0
       contentstack: 3.27.1
     transitivePeerDependencies:
       - '@types/node'
@@ -10465,23 +10465,23 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-config@1.21.4(@types/node@14.18.63)':
+  '@contentstack/cli-config@1.21.5(@types/node@14.18.63)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@14.18.63)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@14.18.63)
+      '@contentstack/cli-command': 1.8.10(@types/node@14.18.63)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@14.18.63)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
     transitivePeerDependencies:
       - '@types/node'
       - debug
       - supports-color
 
-  '@contentstack/cli-config@1.21.4(@types/node@22.20.1)':
+  '@contentstack/cli-config@1.21.5(@types/node@22.20.1)':
     dependencies:
-      '@contentstack/cli-command': 1.8.9(@types/node@22.20.1)
-      '@contentstack/cli-utilities': 1.20.1(@types/node@22.20.1)
+      '@contentstack/cli-command': 1.8.10(@types/node@22.20.1)
+      '@contentstack/cli-utilities': 1.20.2(@types/node@22.20.1)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
     transitivePeerDependencies:
       - '@types/node'
       - debug
@@ -10535,12 +10535,12 @@ snapshots:
       - supports-color
       - typescript
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@14.18.63)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@14.18.63)':
     dependencies:
       '@contentstack/management': 1.31.2(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
       axios: 1.22.0(debug@4.4.3)
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -10552,7 +10552,7 @@ snapshots:
       inquirer: 8.2.7(@types/node@14.18.63)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10562,8 +10562,8 @@ snapshots:
       recheck: 4.4.5
       rxjs: 6.6.7
       short-uuid: 6.0.3
-      traverse: 0.6.11
-      tslib: 2.8.1
+      traverse: 0.6.14
+      tslib: 2.9.1
       tty-table: 4.2.3
       unique-string: 2.0.0
       uuid: 14.0.3
@@ -10574,12 +10574,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@14.18.63)(debug@4.4.3)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@14.18.63)(debug@4.4.3)':
     dependencies:
       '@contentstack/management': 1.31.2(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
       axios: 1.22.0(debug@4.4.3)
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -10591,7 +10591,7 @@ snapshots:
       inquirer: 8.2.7(@types/node@14.18.63)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10601,8 +10601,8 @@ snapshots:
       recheck: 4.4.5
       rxjs: 6.6.7
       short-uuid: 6.0.3
-      traverse: 0.6.11
-      tslib: 2.8.1
+      traverse: 0.6.14
+      tslib: 2.9.1
       tty-table: 4.2.3
       unique-string: 2.0.0
       uuid: 14.0.3
@@ -10613,12 +10613,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@18.19.130)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@18.19.130)':
     dependencies:
       '@contentstack/management': 1.31.2(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
       axios: 1.22.0(debug@4.4.3)
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -10630,7 +10630,7 @@ snapshots:
       inquirer: 8.2.7(@types/node@18.19.130)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10640,8 +10640,8 @@ snapshots:
       recheck: 4.4.5
       rxjs: 6.6.7
       short-uuid: 6.0.3
-      traverse: 0.6.11
-      tslib: 2.8.1
+      traverse: 0.6.14
+      tslib: 2.9.1
       tty-table: 4.2.3
       unique-string: 2.0.0
       uuid: 14.0.3
@@ -10652,12 +10652,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@20.19.43)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@20.19.43)':
     dependencies:
       '@contentstack/management': 1.31.2(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
       axios: 1.22.0(debug@4.4.3)
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -10669,7 +10669,7 @@ snapshots:
       inquirer: 8.2.7(@types/node@20.19.43)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10679,8 +10679,8 @@ snapshots:
       recheck: 4.4.5
       rxjs: 6.6.7
       short-uuid: 6.0.3
-      traverse: 0.6.11
-      tslib: 2.8.1
+      traverse: 0.6.14
+      tslib: 2.9.1
       tty-table: 4.2.3
       unique-string: 2.0.0
       uuid: 14.0.3
@@ -10691,12 +10691,12 @@ snapshots:
       - debug
       - supports-color
 
-  '@contentstack/cli-utilities@1.20.1(@types/node@22.20.1)':
+  '@contentstack/cli-utilities@1.20.2(@types/node@22.20.1)':
     dependencies:
       '@contentstack/management': 1.31.2(debug@4.4.3)
       '@contentstack/marketplace-sdk': 1.5.4(debug@4.4.3)
       '@contentstack/utils': 1.9.1
-      '@oclif/core': 4.13.3
+      '@oclif/core': 4.14.0
       axios: 1.22.0(debug@4.4.3)
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -10708,7 +10708,7 @@ snapshots:
       inquirer: 8.2.7(@types/node@22.20.1)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10718,8 +10718,8 @@ snapshots:
       recheck: 4.4.5
       rxjs: 6.6.7
       short-uuid: 6.0.3
-      traverse: 0.6.11
-      tslib: 2.8.1
+      traverse: 0.6.14
+      tslib: 2.9.1
       tty-table: 4.2.3
       unique-string: 2.0.0
       uuid: 14.0.3
@@ -10747,7 +10747,7 @@ snapshots:
       inquirer: 12.11.1(@types/node@20.19.43)
       inquirer-search-checkbox: 1.0.0
       inquirer-search-list: 1.2.6
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       klona: 2.0.6
       lodash: 4.18.1
       mkdirp: 1.0.4
@@ -10986,7 +10986,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -11634,7 +11634,7 @@ snapshots:
       camelcase: 5.3.1
       find-up: 4.1.0
       get-package-type: 0.1.0
-      js-yaml: 5.5.0
+      js-yaml: 3.15.3
       resolve-from: 5.0.0
 
   '@istanbuljs/schema@0.1.6': {}
@@ -12153,7 +12153,7 @@ snapshots:
       hyperlinker: 1.0.0
       indent-string: 4.0.0
       is-wsl: 2.2.0
-      js-yaml: 5.5.0
+      js-yaml: 3.15.3
       natural-orderby: 2.0.3
       object-treeify: 1.1.33
       password-prompt: 1.1.3
@@ -12183,7 +12183,7 @@ snapshots:
       hyperlinker: 1.0.0
       indent-string: 4.0.0
       is-wsl: 2.2.0
-      js-yaml: 5.5.0
+      js-yaml: 3.15.3
       minimatch: 9.0.9
       natural-orderby: 2.0.3
       object-treeify: 1.1.33
@@ -13787,7 +13787,7 @@ snapshots:
   ajv@8.20.0:
     dependencies:
       fast-deep-equal: 3.1.3
-      fast-uri: 4.2.3
+      fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
@@ -13850,9 +13850,11 @@ snapshots:
 
   arg@4.1.3: {}
 
-  argparse@2.0.1: {}
+  argparse@1.0.10:
+    dependencies:
+      sprintf-js: 1.0.3
 
-  argparse@3.0.3: {}
+  argparse@2.0.1: {}
 
   array-back@1.0.4:
     dependencies:
@@ -14095,6 +14097,8 @@ snapshots:
       babel-plugin-jest-hoist: 30.4.0
       babel-preset-current-node-syntax: 1.2.0(@babel/core@7.29.7)
 
+  balanced-match@1.0.2: {}
+
   balanced-match@4.0.4: {}
 
   base64-js@1.5.1: {}
@@ -14158,6 +14162,15 @@ snapshots:
       - supports-color
 
   bowser@2.14.1: {}
+
+  brace-expansion@1.1.22:
+    dependencies:
+      balanced-match: 1.0.2
+      concat-map: 0.0.1
+
+  brace-expansion@2.1.8:
+    dependencies:
+      balanced-match: 1.0.2
 
   brace-expansion@5.0.12:
     dependencies:
@@ -14420,7 +14433,7 @@ snapshots:
       hyperlinker: 1.0.0
       indent-string: 4.0.0
       is-wsl: 2.2.0
-      js-yaml: 5.5.0
+      js-yaml: 3.15.3
       lodash: 4.18.1
       natural-orderby: 2.0.3
       object-treeify: 1.1.33
@@ -14549,6 +14562,8 @@ snapshots:
     dependencies:
       array-ify: 1.0.0
       dot-prop: 5.3.0
+
+  concat-map@0.0.1: {}
 
   concat-stream@2.0.0:
     dependencies:
@@ -16085,7 +16100,7 @@ snapshots:
     dependencies:
       fastest-levenshtein: 1.0.16
 
-  fast-uri@4.2.3: {}
+  fast-uri@3.1.9: {}
 
   fastest-levenshtein@1.0.16: {}
 
@@ -17966,9 +17981,14 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.5.0:
+  js-yaml@3.15.3:
     dependencies:
-      argparse: 3.0.3
+      argparse: 1.0.10
+      esprima: 4.0.1
+
+  js-yaml@4.3.3:
+    dependencies:
+      argparse: 2.0.1
 
   js2xmlparser@4.0.2:
     dependencies:
@@ -18430,19 +18450,19 @@ snapshots:
 
   minimatch@3.1.5:
     dependencies:
-      brace-expansion: 5.0.12
+      brace-expansion: 1.1.22
 
   minimatch@5.1.9:
     dependencies:
-      brace-expansion: 5.0.12
+      brace-expansion: 2.1.8
 
   minimatch@9.0.3:
     dependencies:
-      brace-expansion: 5.0.12
+      brace-expansion: 2.1.8
 
   minimatch@9.0.9:
     dependencies:
-      brace-expansion: 5.0.12
+      brace-expansion: 2.1.8
 
   minimist@1.2.8: {}
 
@@ -18465,7 +18485,7 @@ snapshots:
       find-up: 5.0.0
       glob: 8.1.0
       he: 1.2.0
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       log-symbols: 4.1.0
       minimatch: 5.1.9
       ms: 2.1.3
@@ -18488,7 +18508,7 @@ snapshots:
       glob: 10.5.0
       he: 1.2.0
       is-path-inside: 3.0.3
-      js-yaml: 5.5.0
+      js-yaml: 4.3.3
       log-symbols: 4.1.0
       minimatch: 9.0.9
       ms: 2.1.3
@@ -19928,6 +19948,8 @@ snapshots:
 
   speedometer@1.0.0: {}
 
+  sprintf-js@1.0.3: {}
+
   stable-hash@0.0.5: {}
 
   stack-trace@0.0.10: {}
@@ -20198,12 +20220,6 @@ snapshots:
   tr46@5.1.1:
     dependencies:
       punycode: 2.3.1
-
-  traverse@0.6.11:
-    dependencies:
-      gopd: 1.2.0
-      typedarray.prototype.slice: 1.0.5
-      which-typed-array: 1.1.22
 
   traverse@0.6.14:
     dependencies:
@@ -20595,17 +20611,6 @@ snapshots:
   typedarray-to-buffer@3.1.5:
     dependencies:
       is-typedarray: 1.0.0
-
-  typedarray.prototype.slice@1.0.5:
-    dependencies:
-      call-bind: 1.0.9
-      define-properties: 1.2.1
-      es-abstract: 1.24.2
-      es-errors: 1.3.0
-      get-proto: 1.0.1
-      math-intrinsics: 1.1.0
-      typed-array-buffer: 1.0.3
-      typed-array-byte-offset: 1.0.4
 
   typedarray.prototype.slice@1.0.6:
     dependencies:
