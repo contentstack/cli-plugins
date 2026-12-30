@@ -19,9 +19,11 @@ export class ModuleExporter {
       // Build command arguments
       const cmd = this.buildExportCommand(moduleName, options);
 
-      // Configurable delay
-      const delay = this.exportQueryConfig.exportDelayMs || 2000;
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      // Configurable delay. Not needed when the CLI core paces every request, unless it is set explicitly
+      if (this.exportQueryConfig.exportDelayMs || !this.exportQueryConfig.paceRequests) {
+        const delay = this.exportQueryConfig.exportDelayMs || 2000;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
 
       // Create export command instance
       await ExportCommand.run(cmd);

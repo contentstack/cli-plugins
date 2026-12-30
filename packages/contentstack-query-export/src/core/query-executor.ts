@@ -286,9 +286,11 @@ export class QueryExporter {
       await this.exportEntries();
 
       // Step 2: Export referenced assets from entries
-      // add a delay of 5 seconds
-      const delay = (this.exportQueryConfig as any).exportDelayMs || 5000;
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      // Older cores can still be writing entry files at this point, so give them 5 seconds
+      if (this.exportQueryConfig.exportDelayMs || !this.exportQueryConfig.paceRequests) {
+        const delay = this.exportQueryConfig.exportDelayMs || 5000;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
       await this.exportReferencedAssets();
 
       log.success('Content modules export completed successfully', this.exportQueryConfig.context);

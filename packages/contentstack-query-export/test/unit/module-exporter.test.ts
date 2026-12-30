@@ -188,6 +188,17 @@ describe('ModuleExporter', () => {
       expect(runStub.calledOnce).to.be.true;
     });
 
+    it('should not wait when the CLI core paces requests', async () => {
+      mockConfig.paceRequests = true;
+      moduleExporter = new ModuleExporter(mockConfig);
+      const setTimeoutSpy = sandbox.spy(global, 'setTimeout');
+
+      await moduleExporter.exportModule('entries');
+
+      expect(setTimeoutSpy.called).to.be.false;
+      expect(runStub.calledOnce).to.be.true;
+    });
+
     it('should use custom delay from config', async () => {
       mockConfig.exportDelayMs = 5000;
       moduleExporter = new ModuleExporter(mockConfig);

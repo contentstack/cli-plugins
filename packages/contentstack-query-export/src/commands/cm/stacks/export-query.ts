@@ -1,4 +1,5 @@
 import { Command } from '@contentstack/cli-command';
+import * as cliUtilities from '@contentstack/cli-utilities';
 import {
   flags,
   FlagInput,
@@ -80,6 +81,7 @@ export default class ExportQueryCommand extends Command {
       // Setup export configuration
       const exportQueryConfig = await setupQueryExportConfig(flags);
       exportQueryConfig.host = this.cmaHost;
+      exportQueryConfig.paceRequests ??= 'requestPacer' in cliUtilities;
       applyRegionToQueryExportConfig(exportQueryConfig, this.region);
 
       if (this.developerHubUrl) {

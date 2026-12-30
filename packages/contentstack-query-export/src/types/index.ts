@@ -207,6 +207,8 @@ export interface QueryExportConfig extends DefaultConfig {
   logsPath: string;
   dataPath: string;
   exportDelayMs?: number;
+  /** The CLI core spreads requests over the API's rate limit, so no fixed waits are needed. */
+  paceRequests?: boolean;
   batchDelayMs?: number;
   assetBatchSize?: number;
   assetBatchDelayMs?: number;
