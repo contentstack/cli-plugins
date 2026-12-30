@@ -77,8 +77,8 @@ export default class TaxonomiesImportSetup extends BaseImportSetup {
             PROCESS_STATUS.TAXONOMIES_MAPPER_GENERATION.GENERATING,
             PROCESS_NAMES.TAXONOMIES_MAPPER_GENERATION,
           );
-        fsUtil.makeDirectory(this.taxonomiesMapperDirPath);
-        fsUtil.makeDirectory(this.termsMapperDirPath);
+        await fsUtil.makeDirectory(this.taxonomiesMapperDirPath);
+        await fsUtil.makeDirectory(this.termsMapperDirPath);
         this.progressManager?.tick(true, 'mapper directories created', null, PROCESS_NAMES.TAXONOMIES_MAPPER_GENERATION);
         progress.completeProcess(PROCESS_NAMES.TAXONOMIES_MAPPER_GENERATION, true);
 

@@ -65,7 +65,7 @@ export default class marketplaceAppImportSetup extends BaseImportSetup {
             PROCESS_STATUS.MARKETPLACE_APPS_MAPPER_GENERATION.GENERATING,
             PROCESS_NAMES.MARKETPLACE_APPS_MAPPER_GENERATION,
           );
-        fsUtil.makeDirectory(this.marketplaceAppsUidMapperPath);
+        await fsUtil.makeDirectory(this.marketplaceAppsUidMapperPath);
         this.progressManager?.tick(true, 'mapper directory created', null, PROCESS_NAMES.MARKETPLACE_APPS_MAPPER_GENERATION);
         progress.completeProcess(PROCESS_NAMES.MARKETPLACE_APPS_MAPPER_GENERATION, true);
 

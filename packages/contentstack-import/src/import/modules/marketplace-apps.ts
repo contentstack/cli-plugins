@@ -116,7 +116,7 @@ export default class ImportMarketplaceApps extends BaseClass {
       }
       progress.addProcess(PROCESS_NAMES.INSTALL_APPS, marketplaceAppsCount);
 
-      this.prepareMarketplaceAppMapper();
+      await this.prepareMarketplaceAppMapper();
 
       // Step 1: Setup Environment SDK and authentication
       log.info('Setting up marketplace SDK and authentication', this.importConfig.context);
@@ -767,9 +767,9 @@ export default class ImportMarketplaceApps extends BaseClass {
     });
   }
 
-  private prepareMarketplaceAppMapper() {
+  private async prepareMarketplaceAppMapper(): Promise<void> {
     log.debug('Creating marketplace apps mapper directory', this.importConfig.context);
-    fsUtil.makeDirectory(this.mapperDirPath);
+    await fsUtil.makeDirectory(this.mapperDirPath);
     log.debug(`Created marketplace apps mapper directory, ${this.mapperDirPath}`, this.importConfig.context);
   }
 

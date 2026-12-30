@@ -69,6 +69,8 @@ export default class EntriesImport extends BaseClass {
   private composableStudioSuccessPath: string;
   private composableStudioExportPath: string;
 
+  private sourceFile: { path: string; entries: Record<string, any> } | null = null;
+
   constructor({ importConfig, stackAPIClient }: ModuleClassParams) {
     super({ importConfig, stackAPIClient });
     this.importConfig.context.module = MODULE_CONTEXTS.ENTRIES;
@@ -207,6 +209,7 @@ export default class EntriesImport extends BaseClass {
         .startProcess(PROCESS_NAMES.REFERENCE_UPDATES)
         .updateStatus(PROCESS_STATUS[PROCESS_NAMES.REFERENCE_UPDATES].UPDATING, PROCESS_NAMES.REFERENCE_UPDATES);
       await this.processEntryReferenceUpdates();
+      this.sourceFile = null;
       progress.completeProcess(PROCESS_NAMES.REFERENCE_UPDATES, true);
 
       // Step 5: Restore content types
@@ -268,7 +271,7 @@ export default class EntriesImport extends BaseClass {
       this.taxonomies = fsUtil.readFile(this.taxonomiesPath) as Record<string, any>;
 
       log.debug('Setting up mapper directories', this.importConfig.context);
-      fsUtil.makeDirectory(this.entriesMapperPath);
+      await fsUtil.makeDirectory(this.entriesMapperPath);
 
       log.debug('Loading locales data', this.importConfig.context);
       this.locales = values(fsUtil.readFile(this.localesPath) as Record<string, unknown>[]);
@@ -1119,6 +1122,17 @@ export default class EntriesImport extends BaseClass {
   }
 
   /**
+   * Reads one entry from an exported file. A file holds many entries that are updated one after the
+   * other, so the last file is kept instead of being parsed again for every entry.
+   */
+  private readSourceEntry(filePath: string, uid: string): Record<string, any> | undefined {
+    if (this.sourceFile?.path !== filePath) {
+      this.sourceFile = { path: filePath, entries: (fsUtil.readFile(filePath) || {}) as Record<string, any> };
+    }
+    return cloneDeep(this.sourceFile.entries[uid]);
+  }
+
+  /**
    * @method serializeUpdateEntries
    * @param {ApiOptions} apiOptions ApiOptions
    * @returns {ApiOptions} ApiOptions
@@ -1134,8 +1148,8 @@ export default class EntriesImport extends BaseClass {
         this.importConfig.context,
       );
 
-      const sourceEntryFilePath = entry.sourceEntryFilePath;
-      const sourceEntry = ((fsUtil.readFile(sourceEntryFilePath) || {}) as Record<any, any>)[entry.entryOldUid];
+      const hasRteFields = this.jsonRteCTs.indexOf(cTUid) > -1 || this.rteCTs.indexOf(cTUid) > -1;
+      const sourceEntry = hasRteFields ? this.readSourceEntry(entry.sourceEntryFilePath, entry.entryOldUid) : undefined;
       const newUid = this.entriesUidMapper[entry.entryOldUid];
 
       log.debug(`Updating entry references: ${entry.entryOldUid} → ${newUid}`, this.importConfig.context);
@@ -1144,7 +1158,7 @@ export default class EntriesImport extends BaseClass {
       delete entry.sourceEntryFilePath;
       delete entry.entryOldUid;
 
-      if (this.jsonRteCTs.indexOf(cTUid) > -1 || this.rteCTs.indexOf(cTUid) > -1) {
+      if (hasRteFields) {
         // the entries stored in eSuccessFilePath, have the same uids as the entries from source data
         entry = restoreJsonRteEntryRefs(entry, sourceEntry, contentType.schema, {
           uidMapper: this.entriesUidMapper,

@@ -91,7 +91,7 @@ export default class AssetImportSetup extends BaseImportSetup {
       progress
         .startProcess(PROCESS_NAMES.ASSETS_MAPPER_GENERATION)
         .updateStatus(PROCESS_STATUS.ASSETS_MAPPER_GENERATION.GENERATING, PROCESS_NAMES.ASSETS_MAPPER_GENERATION);
-      fsUtil.makeDirectory(this.mapperDirPath);
+      await fsUtil.makeDirectory(this.mapperDirPath);
       this.progressManager?.tick(true, 'mapper directory created', null, PROCESS_NAMES.ASSETS_MAPPER_GENERATION);
       progress.completeProcess(PROCESS_NAMES.ASSETS_MAPPER_GENERATION, true);
 

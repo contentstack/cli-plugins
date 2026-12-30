@@ -42,7 +42,7 @@ export default class ExtensionImportSetup extends BaseImportSetup {
 
         // Create mapper directory
         const mapperFilePath = join(sanitizePath(this.config.backupDir), 'mapper', 'extensions');
-        fsUtil.makeDirectory(mapperFilePath);
+        await fsUtil.makeDirectory(mapperFilePath);
 
         progress
           .startProcess(PROCESS_NAMES.EXTENSIONS_MAPPER_GENERATION)
