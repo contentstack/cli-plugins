@@ -223,6 +223,10 @@ export default abstract class BaseClass {
       concurrencyLimit = this.importConfig.fetchConcurrency,
     } = env;
 
+    if (this.importConfig.paceRequests) {
+      return this.runPaced(env, concurrencyLimit, promisifyHandler, logBatchCompletionMsg);
+    }
+
     /* eslint-disable no-async-promise-executor */
     return new Promise(async (resolve) => {
       let batchNo = 0;
@@ -274,6 +278,57 @@ export default abstract class BaseClass {
         if (isLastRequest) resolve();
       }
     });
+  }
+
+  /**
+   * Processes the items in order with up to `concurrencyLimit` running at once, starting the next one as soon as
+   * one finishes. The API client spaces the requests themselves, so there is no wait between batches.
+   */
+  private async runPaced(
+    { apiContent, apiParams, processName, indexerCount, currentIndexer }: EnvType,
+    concurrencyLimit: number,
+    promisifyHandler?: CustomPromiseHandler,
+    logBatchCompletionMsg = true,
+  ): Promise<void> {
+    const batchSize = Math.max(1, Number(concurrencyLimit) || 1);
+    // chunk() also accepts the null and object inputs that callers pass today
+    const items: Record<string, any>[] = chunk(apiContent, batchSize).flat();
+    const total = items.length;
+    let next = 0;
+    let finished = 0;
+
+    const worker = async (): Promise<void> => {
+      while (next < total) {
+        const position = next++;
+        const element = items[position];
+        const isLastRequest = position === total - 1;
+
+        try {
+          if (promisifyHandler instanceof Function) {
+            await promisifyHandler({
+              apiParams,
+              isLastRequest,
+              element,
+              index: position % batchSize,
+              batchIndex: Math.floor(position / batchSize),
+            });
+          } else if (apiParams) {
+            apiParams.apiData = element;
+            await this.makeAPICall(apiParams, isLastRequest);
+          }
+        } catch {
+          // Failures are reported through apiParams.reject; one item must not stop the others.
+        }
+
+        finished += 1;
+        if (logBatchCompletionMsg && (finished % batchSize === 0 || finished === total)) {
+          const chunkMsg = currentIndexer ? ` (chunk ${currentIndexer}/${indexerCount})` : '';
+          log.debug(`${finished}/${total} of ${processName} complete${chunkMsg}`, this.importConfig?.context);
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: Math.min(batchSize, total) }, worker));
   }
 
   /**

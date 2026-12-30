@@ -64,6 +64,8 @@ export default interface ImportConfig extends DefaultConfig, ExternalConfig {
   csAssetsEnabled?: boolean;
 
   planStatus?: Record<string, FeatureStatus>;
+  /** Requests are spaced by the core's request pacer, so batches need no fixed wait. Set to false to go back to batches. */
+  paceRequests?: boolean;
 }
 
 type branch = {

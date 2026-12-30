@@ -1,3 +1,4 @@
+import * as cliUtilities from '@contentstack/cli-utilities';
 import { Command } from '@contentstack/cli-command';
 import {
   messageHandler,
@@ -162,6 +163,8 @@ export default class ImportCommand extends Command {
       if (this.personalizeUrl) importConfig.modules.personalize.baseURL[importConfig.region.name] = this.personalizeUrl;
       if (this.composableStudioUrl) importConfig.modules['composable-studio'].apiBaseUrl = this.composableStudioUrl;
 
+      // An older core has no request pacer; the import then keeps its original batches.
+      importConfig.paceRequests ??= 'requestPacer' in cliUtilities;
       const managementAPIClient: ContentstackClient = await managementSDKClient(importConfig);
 
       if (flags.branch) {
