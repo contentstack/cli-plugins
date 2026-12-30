@@ -1,4 +1,5 @@
 import { Command } from '@contentstack/cli-command';
+import * as cliUtilities from '@contentstack/cli-utilities';
 import {
   cliux,
   messageHandler,
@@ -120,6 +121,8 @@ export default class ExportCommand extends Command {
       this.assignExportConfig(exportConfig);
 
       exportDir = sanitizePath(exportConfig.cliLogsPath || exportConfig.exportDir);
+      // An older core has no request pacer; the export then keeps its original batches.
+      exportConfig.paceRequests ??= 'requestPacer' in cliUtilities;
       const managementAPIClient: ContentstackClient = await managementSDKClient(exportConfig);
       const moduleExporter = new ModuleExporter(managementAPIClient, exportConfig);
       await moduleExporter.start();

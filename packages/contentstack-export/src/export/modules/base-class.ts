@@ -162,6 +162,8 @@ export default abstract class BaseClass {
   makeConcurrentCall(env: EnvType, promisifyHandler?: CustomPromiseHandler): Promise<void> {
     const { module, apiBatches, totalCount, apiParams, concurrencyLimit } = env;
 
+    if (this.exportConfig.paceRequests) return this.runPaced(env, promisifyHandler);
+
     /* eslint-disable no-async-promise-executor */
     return new Promise(async (resolve) => {
       let batchNo = 0;
@@ -225,6 +227,52 @@ export default abstract class BaseClass {
   }
 
   /**
+   * Processes the items in order, starting the next one as soon as one finishes. The API client spaces the
+   * requests itself, so there is no wait between batches. Batches only set the concurrency and the log lines.
+   */
+  private async runPaced(
+    { module, apiBatches, totalCount, apiParams, concurrencyLimit }: EnvType,
+    promisifyHandler?: CustomPromiseHandler,
+  ): Promise<void> {
+    const pages = Array.from({ length: Math.ceil(totalCount / 100) }, (_, page) => page * 100);
+    const batches = (apiBatches || chunk(pages, concurrencyLimit)) as any[][];
+    const items = batches.flatMap((batch, batchIndex) =>
+      batch.map((element, index) => ({ element, index, batchIndex })),
+    );
+    const progress = batches.map((batch) => ({ left: batch.length, start: 0 }));
+    const width = batches.reduce((largest, batch) => Math.max(largest, batch.length), 0);
+    let next = 0;
+
+    const worker = async (): Promise<void> => {
+      while (next < items.length) {
+        const isLastRequest = next === items.length - 1;
+        const { element, index, batchIndex } = items[next++];
+        const batch = progress[batchIndex];
+        batch.start ||= Date.now();
+
+        try {
+          if (promisifyHandler instanceof Function) {
+            await promisifyHandler({ apiParams, element, isLastRequest, index, batchIndex });
+          } else if (apiParams?.queryParam) {
+            apiParams.queryParam.skip = element;
+            await this.makeAPICall(apiParams, isLastRequest);
+          }
+        } catch (error) {
+          handleAndLogError(
+            error,
+            { ...this.exportConfig.context },
+            `Unhandled rejection in '${module}' batch ${batchIndex + 1}`,
+          );
+        }
+
+        if (--batch.left === 0) this.logBatchComplete(module, Date.now() - batch.start, batchIndex + 1, 0);
+      }
+    };
+
+    await Promise.all(Array.from({ length: width }, worker));
+  }
+
+  /**
    * @method logMsgAndWaitIfRequired
    * @param module string
    * @param start number
@@ -232,22 +280,22 @@ export default abstract class BaseClass {
    * @returns Promise<void>
    */
   async logMsgAndWaitIfRequired(module: string, start: number, batchNo: number): Promise<void> {
-    const end = Date.now();
-    const exeTime = end - start;
+    const exeTime = Date.now() - start;
+    const waitTime = exeTime < 1000 ? 1000 - exeTime : 0;
+    this.logBatchComplete(module, exeTime, batchNo, waitTime);
+
+    if (waitTime) await this.delay(waitTime);
+  }
+
+  private logBatchComplete(module: string, exeTime: number, batchNo: number, waitTime: number): void {
     log.success(
       `Batch No. ${batchNo} of ${module} is complete. Time taken: ${exeTime} milliseconds`,
       this.exportConfig.context,
     );
 
     if (this.exportConfig.modules.assets.displayExecutionTime) {
-      console.log(
-        `Time taken to execute: ${exeTime} milliseconds; wait time: ${
-          exeTime < 1000 ? 1000 - exeTime : 0
-        } milliseconds`,
-      );
+      console.log(`Time taken to execute: ${exeTime} milliseconds; wait time: ${waitTime} milliseconds`);
     }
-
-    if (exeTime < 1000) await this.delay(1000 - exeTime);
   }
 
   /**

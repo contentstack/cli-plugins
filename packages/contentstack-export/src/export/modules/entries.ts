@@ -10,9 +10,13 @@ import {
 } from '@contentstack/cli-utilities';
 import { PATH_CONSTANTS } from '../../constants';
 import { Export, ExportProjects } from '@contentstack/cli-variants';
+import { ReadAhead } from '../../utils/read-ahead';
 import { fsUtil, getExportBasePath, PROCESS_NAMES, MODULE_CONTEXTS, PROCESS_STATUS, MODULE_NAMES } from '../../utils';
 import BaseClass, { ApiOptions } from './base-class';
 import { ExportConfig, ModuleClassParams } from '../../types';
+
+const COUNT_CONCURRENCY = 10;
+const KEPT_ENTRIES = 2000;
 
 export default class EntriesExport extends BaseClass {
   private stackAPIClient: ReturnType<ContentstackClient['stack']>;
@@ -35,6 +39,10 @@ export default class EntriesExport extends BaseClass {
   private entriesFileHelper: FsUtility;
   private projectInstance: ExportProjects;
   public exportVariantEntry: boolean = false;
+  /** Entries per content type and locale; missing when the count could not be read. */
+  private readonly entryCounts = new Map<string, number>();
+  private readonly firstPages = new Map<string, any>();
+  private entryPages?: ReadAhead<any>;
 
   constructor({ exportConfig, stackAPIClient }: ModuleClassParams) {
     super({ exportConfig, stackAPIClient });
@@ -120,13 +128,17 @@ export default class EntriesExport extends BaseClass {
           .startProcess(PROCESS_NAMES.ENTRIES)
           .updateStatus(PROCESS_STATUS[PROCESS_NAMES.ENTRIES].PROCESSING, PROCESS_NAMES.ENTRIES);
 
+        if (this.exportConfig.paceRequests) this.startReadAhead(entryRequestOptions);
+
         for (let entryRequestOption of entryRequestOptions) {
           try {
             log.debug(
               `Processing entries for content type: ${entryRequestOption.contentType}, locale: ${entryRequestOption.locale}`,
               this.exportConfig.context,
             );
-            await this.getEntries(entryRequestOption);
+            const isKnownEmpty =
+              this.exportConfig.paceRequests && this.entryCounts.get(this.entryPageKey(entryRequestOption)) === 0;
+            if (!isKnownEmpty) await this.getEntries(entryRequestOption);
             this.entriesFileHelper?.completeFile(true);
 
             log.success(
@@ -169,6 +181,8 @@ export default class EntriesExport extends BaseClass {
   async getTotalEntriesCount(entryRequestOptions: Array<Record<string, any>>): Promise<number> {
     log.debug('Calculating total entries count for progress tracking...', this.exportConfig.context);
 
+    if (this.exportConfig.paceRequests) return this.countWithFirstPages(entryRequestOptions);
+
     const countPromises = entryRequestOptions.map(async (option) => {
       const countQuery = {
         locale: option.locale,
@@ -182,6 +196,7 @@ export default class EntriesExport extends BaseClass {
       try {
         const response = await this.stackAPIClient.contentType(option.contentType).entry().query(countQuery).find();
         const count = response.count || 0;
+        this.entryCounts.set(this.entryPageKey(option), count);
         log.debug(`Content type ${option.contentType} (${option.locale}): ${count} entries`, this.exportConfig.context);
         return count;
       } catch (error) {
@@ -197,6 +212,44 @@ export default class EntriesExport extends BaseClass {
 
     log.debug(`Total entries count: ${totalCount}`, this.exportConfig.context);
     return totalCount;
+  }
+
+  /**
+   * Counts entries by asking for the first page, which reports the total as well. Those pages are kept for the
+   * export itself until they hold `KEPT_ENTRIES` entries, so small content types take one request instead of two.
+   */
+  private async countWithFirstPages(entryRequestOptions: Array<Record<string, any>>): Promise<number> {
+    const queue = [...entryRequestOptions];
+    let kept = 0;
+    let total = 0;
+
+    const worker = async (): Promise<void> => {
+      for (let option = queue.shift(); option; option = queue.shift()) {
+        const { contentType, locale } = option;
+        const key = this.entryPageKey(option);
+        const keepPage = kept < KEPT_ENTRIES;
+        const request = this.entriesRequest({ locale, skip: 0 });
+        if (!keepPage) request.limit = 1;
+
+        try {
+          const response = await this.fetchEntries(option, request);
+          const count = response.count || 0;
+          total += count;
+          this.entryCounts.set(key, count);
+          if (keepPage && count > 0) {
+            kept += response.items?.length || 0;
+            this.firstPages.set(key, response);
+          }
+          log.debug(`Content type ${contentType} (${locale}): ${count} entries`, this.exportConfig.context);
+        } catch (error) {
+          log.debug(`Failed to get count for ${contentType}:${locale}`, this.exportConfig.context);
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: Math.min(COUNT_CONCURRENCY, queue.length) }, worker));
+    log.debug(`Total entries count: ${total}`, this.exportConfig.context);
+    return total;
   }
 
   async setupVariantExport(): Promise<any> {
@@ -261,29 +314,55 @@ export default class EntriesExport extends BaseClass {
     return requestObjects;
   }
 
-  async getEntries(options: Record<string, any>): Promise<any> {
-    options.skip = options.skip || 0;
-    let requestObject = {
-      locale: options.locale,
-      skip: options.skip,
+  private entryPageKey({ contentType, locale }: Record<string, any>, skip = 0): string {
+    return JSON.stringify([contentType, locale, skip]);
+  }
+
+  private entriesRequest({ locale, skip }: Record<string, any>): Record<string, any> {
+    const requestObject = {
+      locale,
+      skip,
       limit: this.entriesConfig.limit,
       include_count: true,
       include_publish_details: true,
-      query: {
-        locale: options.locale,
-      },
+      query: { locale },
     };
-    this.applyQueryFilters(requestObject, 'entries');
+    return this.applyQueryFilters(requestObject, 'entries');
+  }
+
+  private fetchEntries({ contentType }: Record<string, any>, requestObject: Record<string, any>): Promise<any> {
+    return this.stackAPIClient.contentType(contentType).entry().query(requestObject).find();
+  }
+
+  /** Entries are written one content type and locale at a time. This keeps the next few pages loading meanwhile. */
+  private startReadAhead(entryRequestOptions: Array<Record<string, any>>): void {
+    const limit = this.entriesConfig.limit || 100;
+    const pages = new Map<string, { key: string; load: () => Promise<any> }>();
+    for (const { contentType, locale } of entryRequestOptions) {
+      const count = this.entryCounts.get(this.entryPageKey({ contentType, locale })) ?? 0;
+      for (let skip = 0; skip < count; skip += limit) {
+        const key = this.entryPageKey({ contentType, locale }, skip);
+        const options = { contentType, locale, skip };
+        if (this.firstPages.has(key)) continue;
+        pages.set(key, { key, load: () => this.fetchEntries(options, this.entriesRequest(options)) });
+      }
+    }
+    this.entryPages = new ReadAhead([...pages.values()], this.exportConfig.fetchConcurrency || 5);
+  }
+
+  async getEntries(options: Record<string, any>): Promise<any> {
+    options.skip = options.skip || 0;
+    const requestObject = this.entriesRequest(options);
 
     log.debug(`Fetching entries with request: ${JSON.stringify(requestObject)}`, this.exportConfig.context);
 
     let entriesSearchResponse;
     try {
-      entriesSearchResponse = await this.stackAPIClient
-        .contentType(options.contentType)
-        .entry()
-        .query(requestObject)
-        .find();
+      const pageKey = this.entryPageKey(options, options.skip);
+      entriesSearchResponse = await (this.firstPages.get(pageKey) ??
+        this.entryPages?.take(pageKey) ??
+        this.fetchEntries(options, requestObject));
+      this.firstPages.delete(pageKey);
 
       log.debug(
         `Fetched ${entriesSearchResponse.items?.length || 0} entries out of total ${entriesSearchResponse.count}`,

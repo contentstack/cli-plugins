@@ -38,6 +38,8 @@ export default interface ExportConfig extends DefaultConfig {
   authenticationMethod?: string;
   linkedWorkspaces?: Array<{ uid: string; space_uid: string; is_default: boolean }>;
   planStatus?: Record<string, FeatureStatus>;
+  /** Requests are spaced by the core's request pacer, so batches need no fixed wait. Set to false to go back to batches. */
+  paceRequests?: boolean;
 }
 
 type branch = {

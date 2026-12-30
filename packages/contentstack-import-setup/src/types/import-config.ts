@@ -52,6 +52,8 @@ export default interface ImportConfig extends DefaultConfig, ExternalConfig {
   csAssetsEnabled?: boolean;
   /** AM 2.0 base URL from region / detection (`detectAssetManagementExportFromContentDir`). */
   csAssetsUrl?: string;
+  /** Requests are spaced by the core's request pacer, so batches need no fixed wait. Set to false to go back to batches. */
+  paceRequests?: boolean;
 }
 
 type branch = {

@@ -10,7 +10,7 @@ import entries from 'lodash/entries';
 import isEmpty from 'lodash/isEmpty';
 import includes from 'lodash/includes';
 import progress from 'progress-stream';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, rmSync } from 'node:fs';
 import { resolve as pResolve } from 'node:path';
 import {
   FsUtility,
@@ -632,13 +632,40 @@ export default class ExportAssets extends BaseClass {
       } else {
         data.pipe(assetWriterStream);
       }
-      this.progressManager?.tick(
-        true,
-        `Downloaded asset: ${asset.filename || asset.uid}`,
-        null,
-        PROCESS_NAMES.ASSET_DOWNLOADS,
-      );
-      log.success(messageHandler.parse('ASSET_DOWNLOAD_SUCCESS', asset.filename, asset.uid), this.exportConfig.context);
+      const reportSaved = () => {
+        this.progressManager?.tick(
+          true,
+          `Downloaded asset: ${asset.filename || asset.uid}`,
+          null,
+          PROCESS_NAMES.ASSET_DOWNLOADS,
+        );
+        log.success(
+          messageHandler.parse('ASSET_DOWNLOAD_SUCCESS', asset.filename, asset.uid),
+          this.exportConfig.context,
+        );
+      };
+
+      if (!this.exportConfig.paceRequests) {
+        reportSaved();
+        return;
+      }
+
+      // Without a wait between batches, the next download starts only when this file is complete.
+      return new Promise<void>((resolve) => {
+        let failed = false;
+        assetWriterStream.once('error', () => (failed = true)); // logged by the handler above
+        assetWriterStream.once('close', () => {
+          if (!failed) reportSaved();
+          resolve();
+        });
+        data.once('error', (error: Error) => {
+          // An interrupted download would otherwise leave a partial file that looks complete.
+          failed = true;
+          assetWriterStream.once('close', () => rmSync(assetFilePath, { force: true }));
+          assetWriterStream.destroy();
+          onReject({ error, additionalInfo });
+        });
+      });
     };
 
     const onReject = ({ error, additionalInfo }: any) => {
@@ -663,16 +690,19 @@ export default class ExportAssets extends BaseClass {
         ? `${asset.url}?authtoken=${configHandler.get('authtoken')}`
         : asset.url;
       log.debug(
-        `Preparing to download asset: ${asset.filename} (UID: ${asset.uid}) from URL: ${url}`,
+        `Preparing to download asset: ${asset.filename} (UID: ${asset.uid}) from URL: ${asset.url}`,
         this.exportConfig.context,
       );
+      let saved: Promise<void> | undefined;
       return this.makeAPICall({
         reject: onReject,
-        resolve: onSuccess,
+        resolve: (result) => {
+          saved = onSuccess(result);
+        },
         url: encodeURI(url),
         module: 'download-asset',
         additionalInfo: { asset },
-      });
+      }).then(() => saved);
     };
 
     return this.makeConcurrentCall(

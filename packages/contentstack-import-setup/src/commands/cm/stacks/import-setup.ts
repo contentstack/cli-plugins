@@ -1,4 +1,5 @@
 import path from 'node:path';
+import * as cliUtilities from '@contentstack/cli-utilities';
 import { Command } from '@contentstack/cli-command';
 import {
   messageHandler,
@@ -92,6 +93,8 @@ export default class ImportSetupCommand extends Command {
         CLIProgressManager.initializeGlobalSummary(`IMPORT-SETUP`, flags.branch, 'Setting up import...');
       }
 
+      // An older core has no request pacer; the setup then keeps its original batches.
+      importSetupConfig.paceRequests ??= 'requestPacer' in cliUtilities;
       const managementAPIClient: ContentstackClient = await managementSDKClient(importSetupConfig);
       const importSetup = new ImportSetup(importSetupConfig, managementAPIClient);
       await importSetup.start();

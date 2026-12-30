@@ -66,6 +66,10 @@ export default class BaseImportSetup {
       concurrencyLimit = this.config.fetchConcurrency,
     } = env;
 
+    if (this.config.paceRequests) {
+      return this.runPaced(env, concurrencyLimit, promisifyHandler, logBatchCompletionMsg);
+    }
+
     /* eslint-disable no-async-promise-executor */
     return new Promise(async (resolve) => {
       let batchNo = 0;
@@ -117,6 +121,54 @@ export default class BaseImportSetup {
         if (isLastRequest) resolve();
       }
     });
+  }
+
+  /**
+   * Processes the items in order with up to `concurrencyLimit` running at once, starting the next one as soon as
+   * one finishes. The API client spaces the requests themselves, so there is no wait between batches.
+   */
+  private async runPaced(
+    { apiContent, apiParams, processName }: EnvType,
+    concurrencyLimit: number,
+    promisifyHandler?: CustomPromiseHandler,
+    logBatchCompletionMsg = true,
+  ): Promise<void> {
+    const batches: Record<string, any>[][] = chunk(apiContent, concurrencyLimit);
+    const left = batches.map((batch) => batch.length);
+    const items = batches.flat();
+    let next = 0;
+
+    const worker = async (): Promise<void> => {
+      while (next < items.length) {
+        const position = next++;
+        const element = items[position];
+        const isLastRequest = position === items.length - 1;
+        const batchIndex = Math.floor(position / concurrencyLimit);
+
+        try {
+          if (promisifyHandler instanceof Function) {
+            await promisifyHandler({
+              apiParams,
+              isLastRequest,
+              element,
+              index: position % concurrencyLimit,
+              batchIndex,
+            });
+          } else if (apiParams) {
+            apiParams.apiData = element;
+            await this.makeAPICall(apiParams, isLastRequest);
+          }
+        } catch {
+          // Failures are reported through apiParams.reject; one item must not stop the others.
+        }
+
+        if (--left[batchIndex] === 0 && logBatchCompletionMsg) {
+          log(this.config, `Batch No. (${batchIndex + 1}/${batches.length}) of ${processName} is complete`, 'success');
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: Math.min(concurrencyLimit, items.length) }, worker));
   }
 
   /**
