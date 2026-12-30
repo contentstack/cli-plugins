@@ -109,6 +109,7 @@ describe('AssetImportSetup', () => {
 
   it('should handle errors during start process', async () => {
     const testError = new Error('Test error');
+    stub(assetSetup as any, 'withLoadingSpinner').resolves(1);
     stub(assetSetup as any, 'fetchAndMapAssets').rejects(testError);
 
     await assetSetup.start();

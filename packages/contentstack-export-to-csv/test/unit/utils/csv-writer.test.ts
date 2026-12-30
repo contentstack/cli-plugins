@@ -102,7 +102,7 @@ describe('csv-writer', () => {
 
     async function waitForFile(filePath: string, maxMs = 3000): Promise<void> {
       const start = Date.now();
-      while (!fs.existsSync(filePath)) {
+      while (!fs.existsSync(filePath) || fs.statSync(filePath).size === 0) {
         if (Date.now() - start > maxMs) {
           throw new Error(`Timeout waiting for ${filePath}`);
         }

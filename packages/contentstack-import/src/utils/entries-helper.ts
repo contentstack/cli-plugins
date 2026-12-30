@@ -230,8 +230,9 @@ export const lookupEntries = function (
       const sanitizedUid = escapeRegExp(uid);
       const escapedMappedUid = escapeRegExp(mappedUids[uid]);
       const uidRegex = new RegExp(`\\b${sanitizedUid}\\b`, 'img');
-      let { status } = validateRegex(uidRegex);
-      if (status === 'safe') {
+      // A UID made only of word characters is a literal match and cannot backtrack, so skip the ReDoS check (~6 ms each).
+      const isSafe = /^\w+$/.test(uid) || validateRegex(uidRegex).status === 'safe';
+      if (isSafe) {
         entry = entry.replace(uidRegex, escapedMappedUid);
         mapped.push(uid);
       } else {
