@@ -1,3 +1,4 @@
+import * as cliUtilities from '@contentstack/cli-utilities';
 import omit from 'lodash/omit';
 import { existsSync } from 'fs';
 import {
@@ -32,6 +33,13 @@ import {
 import messages from '../messages';
 import { AdapterHelper } from './adapter-helper';
 import { formatErrors } from './error-helper';
+
+const MAX_RATE_LIMIT_RETRIES = 3;
+
+type RequestPacer = {
+  acquire(request: { method: string }): Promise<void>;
+  observe(result: { status: number; headers: any; config: { method: string } }): void;
+};
 
 export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implements VariantInterface<C, HttpClient> {
   public baseURL: string;
@@ -163,7 +171,7 @@ export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implement
     }
 
     log.debug(`Making API call to: ${endpoint}`, this.exportConfig?.context);
-    const data = await this.apiClient.get(endpoint);
+    const data = await this.paced('get', () => this.apiClient.get(endpoint));
     const response = (await this.handleVariantAPIRes(data)) as { entries: VariantEntryStruct[]; count: number };
 
     if (response?.entries?.length) {
@@ -185,7 +193,7 @@ export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implement
       const end = Date.now();
       const exeTime = end - start;
 
-      if (exeTime < 1000) {
+      if (exeTime < 1000 && !this.pacer) {
         // 1 API call per second
         log.debug(`Rate limiting: waiting ${1000 - exeTime}ms before next request`, this.exportConfig?.context );
         await this.delay(1000 - exeTime);
@@ -202,6 +210,26 @@ export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implement
     if (returnResult) {
       log.debug('Returning variant entries result...', this.exportConfig?.context );
       return { entries };
+    }
+  }
+
+  /** The request pacer of the core, when this run uses it. Older cores have none. */
+  private get pacer(): RequestPacer | undefined {
+    return (this.config as { paceRequests?: boolean }).paceRequests
+      ? (cliUtilities as { requestPacer?: RequestPacer }).requestPacer
+      : undefined;
+  }
+
+  /** Sends a request within the rate limit that all requests of this run share, and repeats it when refused. */
+  private async paced<R>(method: 'get' | 'put' | 'post', send: () => Promise<R>): Promise<R> {
+    const { pacer } = this;
+    if (!pacer) return send();
+
+    for (let attempt = 1; ; attempt++) {
+      await pacer.acquire({ method });
+      const response: any = await send();
+      pacer.observe({ status: response?.status, headers: response?.headers, config: { method } });
+      if (response?.status !== 429 || attempt > MAX_RATE_LIMIT_RETRIES) return response;
     }
   }
 
@@ -249,8 +277,10 @@ export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implement
     };
 
     try {
-      this.apiClient.headers({ api_version: undefined });
-      const res = await this.apiClient.put<VariantEntryStruct>(endpoint, { entry: input });
+      const res = await this.paced('put', () => {
+        this.apiClient.headers({ api_version: undefined });
+        return this.apiClient.put<VariantEntryStruct>(endpoint, { entry: input });
+      });
       const data = await this.handleVariantAPIRes(res);
 
       if (res.status >= 200 && res.status < 300) {
@@ -302,8 +332,10 @@ export class VariantHttpClient<C> extends AdapterHelper<C, HttpClient> implement
     };
 
     try {
-      this.apiClient.headers({ api_version: 3.2 });
-      const res = await this.apiClient.post<any>(endpoint, input);
+      const res = await this.paced('post', () => {
+        this.apiClient.headers({ api_version: 3.2 });
+        return this.apiClient.post<any>(endpoint, input);
+      });
       const data = await this.handleVariantAPIRes(res);
 
       if (res.status >= 200 && res.status < 300) {

@@ -82,6 +82,25 @@ describe('Variant Entries Export', () => {
       expect(variantEntriesStub.firstCall.args[0]).to.include({ entry_uid: 'E-UID-1', locale: 'en-us' });
     });
 
+    it('exports several entries at a time only when requests are paced', async () => {
+      const entries = Array.from({ length: 12 }, (_, i) => ({ uid: `E${i}`, title: `Entry ${i}` }));
+      for (const [paceRequests, expected] of [[undefined, 1], [true, 5]] as const) {
+        sinon.restore();
+        sinon.stub(VariantHttpClient.prototype, 'init').resolves();
+        let running = 0;
+        let peak = 0;
+        const calls = sinon.stub(VariantHttpClient.prototype, 'variantEntries' as any).callsFake(async () => {
+          peak = Math.max(peak, ++running);
+          await new Promise((resolve) => setTimeout(resolve, 2));
+          running -= 1;
+        });
+        const instance = new Export.VariantEntries({ ...config, paceRequests } as any);
+        await instance.exportVariantEntry({ ...exportEntryData, entries } as any);
+        expect(calls.callCount).to.equal(12);
+        expect(peak).to.equal(expected);
+      }
+    });
+
     it('should write data in files when callback is invoked with entries', async () => {
       sinon.stub(VariantHttpClient.prototype, 'variantEntries' as any).callsFake(async (opts: VariantsOption) => {
         if (opts.callback) opts.callback([{ uid: 'E-UID-1', title: 'Entry 1' }]);

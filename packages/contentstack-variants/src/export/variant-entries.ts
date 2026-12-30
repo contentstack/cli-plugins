@@ -6,6 +6,8 @@ import { PROCESS_NAMES, EXPORT_PROCESS_STATUS } from '../utils/constants';
 import { APIConfig, AdapterType, ExportConfig } from '../types';
 import VariantAdapter, { VariantHttpClient } from '../utils/variant-api-adapter';
 
+const PACED_CONCURRENCY = 5;
+
 export default class VariantEntries extends VariantAdapter<VariantHttpClient<ExportConfig>> {
   public entriesDirPath: string;
   public variantEntryBasePath!: string;
@@ -94,7 +96,7 @@ export default class VariantEntries extends VariantAdapter<VariantHttpClient<Exp
     let localVariantCount = 0; // Track variants found in this specific call
     let processedEntries = 0;
 
-    for (let index = 0; index < entries.length; index++) {
+    const exportEntry = async (index: number): Promise<void> => {
       const entry = entries[index];
       log.debug(
         `Processing variant entries for entry: ${entry.title} (${entry.uid}) - ${index + 1}/${entries.length}`,
@@ -223,7 +225,15 @@ export default class VariantEntries extends VariantAdapter<VariantHttpClient<Exp
           `Error exporting variant entries of type '${entry.title} (${entry.uid})' locale '${locale}'`,
         );
       }
-    }
+    };
+
+    // With a core that spaces requests, a few entries can wait for their response at the same time.
+    let next = 0;
+    const worker = async (): Promise<void> => {
+      while (next < entries.length) await exportEntry(next++);
+    };
+    const width = (this.config as { paceRequests?: boolean }).paceRequests ? PACED_CONCURRENCY : 1;
+    await Promise.all(Array.from({ length: Math.min(width, entries.length) }, worker));
 
     if (localVariantCount > 0) {
       log.success(
